@@ -13,16 +13,16 @@
       
       <categories>
           
-          <category> 项目 </category>
+          <category> 云端部署 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 云端部署 </tag>
             
-            <tag> 开发 </tag>
+            <tag> AI语音 </tag>
             
         </tags>
       
@@ -40,14 +40,16 @@
       
       <categories>
           
-          <category> 解决方案 </category>
+          <category> 经验教程 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 技术 </tag>
+            <tag> 踩坑修复 </tag>
+            
+            <tag> 硬件折腾 </tag>
             
         </tags>
       
@@ -65,16 +67,16 @@
       
       <categories>
           
-          <category> 项目分享 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
             
-            <tag> 开发 </tag>
+            <tag> Python </tag>
             
         </tags>
       
@@ -92,16 +94,18 @@
       
       <categories>
           
-          <category> Voicestudio研究 </category>
+          <category> 云端部署 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
             
-            <tag> 技术 </tag>
+            <tag> 云端部署 </tag>
+            
+            <tag> AI语音 </tag>
             
         </tags>
       
@@ -119,16 +123,18 @@
       
       <categories>
           
-          <category> 闭源 </category>
+          <category> 云端部署 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 云端部署 </tag>
             
-            <tag> 技术 </tag>
+            <tag> AI语音 </tag>
+            
+            <tag> 踩坑修复 </tag>
             
         </tags>
       
@@ -146,14 +152,16 @@
       
       <categories>
           
-          <category> 自发项目 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
+            
+            <tag> Python </tag>
             
         </tags>
       
@@ -171,14 +179,16 @@
       
       <categories>
           
-          <category> 好用的项目 </category>
+          <category> 软件推荐 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目分享 </tag>
+            <tag> 软件推荐 </tag>
+            
+            <tag> 效率工具 </tag>
             
         </tags>
       
@@ -196,14 +206,16 @@
       
       <categories>
           
-          <category> 有用的项目 </category>
+          <category> 软件推荐 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目分享 </tag>
+            <tag> 软件推荐 </tag>
+            
+            <tag> 效率工具 </tag>
             
         </tags>
       
@@ -221,14 +233,18 @@
       
       <categories>
           
-          <category> 博客 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
+            
+            <tag> 博客工具 </tag>
+            
+            <tag> Hexo </tag>
             
         </tags>
       
@@ -246,14 +262,16 @@
       
       <categories>
           
-          <category> 软件 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
+            
+            <tag> Python </tag>
             
         </tags>
       
@@ -271,14 +289,16 @@
       
       <categories>
           
-          <category> 项目 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 开发记录 </tag>
+            
+            <tag> Cloudflare </tag>
             
         </tags>
       
@@ -296,14 +316,16 @@
       
       <categories>
           
-          <category> 新增 </category>
+          <category> 软件推荐 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> 已部署 </tag>
+            <tag> 软件推荐 </tag>
+            
+            <tag> 云端部署 </tag>
             
         </tags>
       
@@ -321,22 +343,18 @@
       
       <categories>
           
-          <category> 项目 </category>
+          <category> 项目开发 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> Hexo </tag>
-            
-            <tag> 开源项目 </tag>
+            <tag> 开发记录 </tag>
             
             <tag> 博客工具 </tag>
             
-            <tag> 图床 </tag>
-            
-            <tag> Markdown </tag>
+            <tag> Hexo </tag>
             
         </tags>
       
@@ -361,9 +379,9 @@
       
         <tags>
             
-            <tag> 项目 </tag>
+            <tag> 博客工具 </tag>
             
-            <tag> 优化 </tag>
+            <tag> Cloudflare </tag>
             
         </tags>
       
@@ -378,6 +396,12 @@
       
         <content type="html"><![CDATA[<p><img src="https://cloudflare-imgbed-dxy.pages.dev/file/1793657971495_122712055_p0_master1200.jpg" alt="122712055_p0_master1200"><br>这是本地服务的第一次测试，是一个辅助文章发布的程序<br><img src="https://cloudflare-imgbed-dxy.pages.dev/file/1793658018381_image.png" alt="image"></p>]]></content>
       
+      
+      <categories>
+          
+          <category> 归档 </category>
+          
+      </categories>
       
       
         <tags>
@@ -409,9 +433,7 @@
             
             <tag> Windows </tag>
             
-            <tag> 注册表 </tag>
-            
-            <tag> 效率 </tag>
+            <tag> 踩坑修复 </tag>
             
         </tags>
       
@@ -427,14 +449,18 @@
         <content type="html"><![CDATA[<h1 id="欧加真深度刷机9008步骤汇总"><a href="#欧加真深度刷机9008步骤汇总" class="headerlink" title="欧加真深度刷机9008步骤汇总"></a>欧加真深度刷机9008步骤汇总</h1><p>标签（空格分隔）： 未分类</p><hr><p><strong>注意，2026年1月份的系统版本存在熔断，会失败！请使用1月份前的系统。</strong></p><p><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b52cd3f419.webp" alt="刷机文件解释"><br><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b52cd53b6d.webp" alt="此处输入图片的描述"><br><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b52cd1a843.webp" alt="3.png"><br>这里的下载器用来获取欧加真系手机的深度刷机包，获取的链接用任意下载器都能下载。<br><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b52cd53b6d.webp" alt="4.png"><br><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b52cce4aec.webp" alt="5.png"></p><p>  <a href="http://youke.猪猪网络.cn/s1/2026/01/17/696b55b9da1f5.webp"><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b55b9da1f5.webp" alt="8.png"></a><br><a href="http://youke.猪猪网络.cn/s1/2026/01/17/696b55ba7a21e.webp"><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b55ba7a21e.webp" alt="10.png"></a><br><a href="http://youke.猪猪网络.cn/s1/2026/01/17/696b55ba9c52c.webp"><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b55ba9c52c.webp" alt="7.png"></a><br><a href="http://youke.猪猪网络.cn/s1/2026/01/17/696b55bad0680.webp"><img src="http://youke.猪猪网络.cn/s1/2026/01/17/696b55bad0680.webp" alt="6.png"></a><br>深刷工具介绍。</p><p>视频教程</p><iframe src="//player.bilibili.com/player.html?isOutside=true&aid=115894692873677&bvid=BV1QFr4BaEmg&cid=35389181582&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>]]></content>
       
       
+      <categories>
+          
+          <category> 经验教程 </category>
+          
+      </categories>
+      
       
         <tags>
             
-            <tag> 系统安装 </tag>
+            <tag> 踩坑修复 </tag>
             
-            <tag> 手机刷机 </tag>
-            
-            <tag> 救援 </tag>
+            <tag> 硬件折腾 </tag>
             
         </tags>
       
@@ -450,14 +476,20 @@
         <content type="html"><![CDATA[<h1 id="Windows11免费激活工具HEU-KMS，开源软件，支持获取永久数字权限等多种激活方式，智能寻找最佳激活方式。已更新到V63-00版本"><a href="#Windows11免费激活工具HEU-KMS，开源软件，支持获取永久数字权限等多种激活方式，智能寻找最佳激活方式。已更新到V63-00版本" class="headerlink" title="Windows11免费激活工具HEU KMS，开源软件，支持获取永久数字权限等多种激活方式，智能寻找最佳激活方式。已更新到V63.00版本"></a>Windows11免费激活工具HEU KMS，开源软件，支持获取永久数字权限等多种激活方式，智能寻找最佳激活方式。已更新到V63.00版本</h1><p>HEU KMS：智能便捷的 Windows 与 Office 激活工具</p><p>HEU KMS 是一款功能强大的系统激活工具。它集成了多种激活技术，能够有效激活 Windows 操作系统和 Microsoft Office 办公软件。</p><p>核心优势：智能激活，操作简便</p><p>该工具最大的亮点在于其智能识别功能，可自动判断最佳激活方式，整个过程基本无需用户手动干预，对新手用户极其友好。</p><p>激活方式：</p><p>Windows 10&#x2F;11： 默认优先采用 数字权利激活 方式，实现永久激活。</p><p>Microsoft Office： 默认优先采用 Ohook 激活 方式，同样实现永久激活。</p><p>备用方案： 如果上述默认方式因系统或软件版本问题无法生效，工具会自动尝试其他方法（如 KMS 激活）以确保成功激活。</p><p>重要信息：</p><p>最新版本： HEU KMS v63.0 版已发布。</p><p>免责声明： 本软件为完全免费产品。任何要求付费获取的行为均属欺诈，请用户警惕。</p><p>使用建议：</p><p>下载软件后，建议先将其添加到 Windows 安全中心的白名单，以避免误报干扰。具体操作：以管理员身份运行压缩包内提供的“添加白名单.CMD”文件。</p><p>使用完毕后，可根据需要自行将软件从安全中心白名单中移除<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/vMQs/1529X749/image.png" alt="3"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/JF1j/1222X959/image.png" alt="此处输入图片的描述"></p><p>HEU KMS 是一款功能全面的 Windows 和 Office 激活工具，其主要功能包括：</p><p>智能激活：</p><p>核心优势在于自动检测当前操作系统和 Office 的版本信息。</p><p>根据识别结果，智能选择并应用最合适的激活方式，用户无需手动干预或具备专业知识。</p><p>重置功能：</p><p>内置许可证重置工具，可一键清除系统或 Office 的所有激活信息。</p><p>方便用户在需要时将软件状态恢复到未激活。</p><p>数字许可证激活：</p><p>支持对 Windows 10 及更新版本的零售版系统进行数字许可证激活。</p><p>实现永久激活（绑定硬件和微软账户）。</p><p>注意：此方式不适用于批量授权（VL）版本。</p><p>系统版本转换：</p><p>提供系统版本转换功能（例如，将零售版转换为批量授权版）。</p><p>满足用户在不同授权模式间切换的需求。</p><p>激活备份与还原：</p><p>内置工具可将当前系统的激活状态信息备份到指定目录。</p><p>需要时，可使用备份文件快速还原激活状态，避免重复激活。</p><p>自动续期（KMS激活）：</p><p>对于采用 KMS 方式激活的系统或 Office（有效期通常为 180 天）。</p><p>可安装内置的自动续期服务，定期尝试重新连接 KMS 服务器续订激活。</p><p>理论上可实现长期有效的激活状态（即“永久激活”效果）。</p><p>与 MAS 激活工具的主要区别：</p><p>激活原理： HEU KMS 和 MAS 在核心激活技术上没有本质差异。两者都支持 HWID（用于 Win10&#x2F;11 数字激活）、Ohook（用于 Office 永久激活）以及 KMS38（长期 KMS 模拟激活）等多种主流激活方式。</p><p>操作方式：</p><p>MAS: 主要通过命令行执行特定脚本进行激活。优势在于无需下载完整工具（假设能直接访问其在线资源）。</p><p>HEU KMS: 提供图形用户界面 (GUI)，操作更直观，尤其适合非命令行用户。</p><p>网络依赖与离线使用：</p><p>如果用户网络环境无法访问 MAS 的在线资源，则同样需要下载其离线版本来使用。此时，下载和使用 HEU KMS 的流程与使用离线版 MAS 相似。</p><p>安全软件兼容性：</p><p>重要提示： HEU KMS 的某些激活机制可能被 Microsoft Defender 或其他安全软件识别为潜在威胁（误报）。</p><p>实际使用前，通常需要在安全软件中临时添加排除项（添加至白名单）或暂时禁用防护，以确保激活过程顺利完成。使用完毕后，建议恢复安全防护或移除白名单。<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/Lyry/864X571/jh1.png" alt="此处输入图片的描述"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/Cn0y/862X581/jh2.png" alt="j3"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/vkUE/862X581/jh3.png" alt="3"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/9jlz/862X581/jh4.png" alt="4"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/RvjA/862X581/jh5.png" alt="4"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/uEMr/862X581/jh6.png" alt="此处输入图片的描述"><br>安全软件处理（使用前必读）：</p><p>临时禁用实时防护： 为避免本工具被误报拦截导致功能异常，强烈建议在下载和解压前，临时禁用 Microsoft Defender 或其他安全软件的实时保护功能。</p><p>添加排除项： 解压完成后，请将工具所在的完整文件夹路径，添加到 Microsoft Defender 的“排除项”（或“允许的威胁和文件”区域）中。这能有效防止安全软件后续误删关键文件。</p><p>其他安全软件： 对于非 Microsoft Defender 的安全软件，请利用其“信任区”、“白名单” 或 “排除” 功能，将本工具所在文件夹添加进去。或者，在工具使用完毕后立即将其删除，随后重新启用安全防护。</p><p>软件用途声明：</p><p>本软件提供的激活机制及相关功能，仅限用于学习与研究操作系统及软件授权原理之目的。</p><p>正版倡议： 如需在正式或商业环境中使用 Microsoft Windows 操作系统及 Office 办公套件，请务必通过微软官方授权零售渠道购买正版授权许可。</p><p>原项目地址：<a href="https://github.com/zbezj/HEU_KMS_Activator">https://github.com/zbezj/HEU_KMS_Activator</a><br>作者自上传下载地址:<a href="https://wwpi.lanzouu.com/iYjQi2yqqd2j">https://wwpi.lanzouu.com/iYjQi2yqqd2j</a></p>]]></content>
       
       
+      <categories>
+          
+          <category> 软件推荐 </category>
+          
+      </categories>
+      
       
         <tags>
             
-            <tag> 系统安装 </tag>
+            <tag> 软件推荐 </tag>
             
-            <tag> 电脑工具 </tag>
+            <tag> 系统工具 </tag>
             
-            <tag> 免费工具 </tag>
+            <tag> Windows </tag>
             
         </tags>
       
@@ -473,14 +505,20 @@
         <content type="html"><![CDATA[<h1 id="Rufus：轻量高效的USB启动盘制作利器"><a href="#Rufus：轻量高效的USB启动盘制作利器" class="headerlink" title="Rufus：轻量高效的USB启动盘制作利器"></a>Rufus：轻量高效的USB启动盘制作利器</h1><p>在系统安装与维护领域，<strong>Rufus</strong> 以其小巧的体积、闪电般的速度和强大的兼容性，成为全球用户制作USB启动盘的首选工具。这款免费开源软件自诞生以来持续迭代，不断融入创新功能，重新定义了USB启动盘的制作体验。</p><hr><p>![此处输入图片的描述][1]</p><h2 id="🛠️-一、核心定位与核心价值"><a href="#🛠️-一、核心定位与核心价值" class="headerlink" title="🛠️ 一、核心定位与核心价值"></a>🛠️ 一、核心定位与核心价值</h2><p>Rufus 是一款专注于 <strong>快速创建可启动USB驱动器</strong> 的轻量级工具。它无需安装，解压即用（提供便携版），支持包括中文在内的38种语言界面，完美适配Windows 8及以上系统。其核心价值体现在：</p><ul><li><strong>极速写入</strong>：采用高效算法，制作启动盘速度可达同类软件的<strong>2倍以上</strong></li><li><strong>广泛兼容</strong>：支持从Windows XP到最新Windows 11，以及Linux、FreeDOS等数十种系统镜像</li><li><strong>开源免费</strong>：代码完全开放，无广告无捆绑，用户可自由使用与参与开发</li></ul><hr><h2 id="⚙️-二、功能特性与技术亮点"><a href="#⚙️-二、功能特性与技术亮点" class="headerlink" title="⚙️ 二、功能特性与技术亮点"></a>⚙️ 二、功能特性与技术亮点</h2><h3 id="1-启动盘制作核心技术"><a href="#1-启动盘制作核心技术" class="headerlink" title="1. 启动盘制作核心技术"></a>1. 启动盘制作核心技术</h3><ul><li><strong>多系统支持</strong>：<br>可处理包括Windows、Linux发行版（Ubuntu、CentOS等）、FreeNAS甚至ReactOS在内的多种ISO镜像</li><li><strong>分区方案智能适配</strong>：<br>支持UEFI&#x2F;GPT、BIOS&#x2F;MBR及混合模式，满足新旧硬件启动需求</li><li><strong>绕过Windows 11限制</strong>：<br>一键<strong>跳过TPM检测、安全启动及内存容量限制</strong>，使老旧设备也能安装Windows 11</li></ul><h3 id="2-高级功能与性能优化"><a href="#2-高级功能与性能优化" class="headerlink" title="2. 高级功能与性能优化"></a>2. 高级功能与性能优化</h3><ul><li><strong>镜像格式扩展</strong>：<br>支持ZIP64（&gt;4GB文件）、VHDX虚拟硬盘及FFU映像格式，满足备份与还原需求</li><li><strong>速度突破</strong>：<br>v4.8版采用<strong>wimlib库加速</strong>，显著提升Windows ISO分析及Windows To Go创建效率</li><li><strong>安全增强</strong>：<br>支持自动检测并整合UEFI安全启动更新（DBX），降低引导风险</li></ul><h3 id="3-实用辅助工具集成"><a href="#3-实用辅助工具集成" class="headerlink" title="3. 实用辅助工具集成"></a>3. 实用辅助工具集成</h3><ul><li><strong>磁盘健康检测</strong>：内置坏道检查功能，识别伪劣U盘</li><li><strong>校验和计算</strong>：支持MD5、SHA-1等哈希校验，确保镜像完整性</li><li><strong>OOBE参数预设</strong>：自动配置Windows安装选项（如本地账户），简化部署流程</li></ul><p><em>表：Rufus支持的主要文件系统与启动类型</em>  </p><table><thead><tr><th><strong>文件系统</strong></th><th><strong>启动类型</strong></th><th><strong>典型应用场景</strong></th></tr></thead><tbody><tr><td>FAT32</td><td>UEFI&#x2F;BIOS</td><td>通用性高，兼容老旧设备</td></tr><tr><td>NTFS</td><td>UEFI（需特殊加载）</td><td>&gt;4GB文件写入（如Win10&#x2F;11镜像）</td></tr><tr><td>exFAT</td><td>部分UEFI设备</td><td>大文件存储与跨平台交换</td></tr><tr><td>ext2&#x2F;ext3</td><td>Linux系统专用</td><td>制作Linux持久化启动盘</td></tr></tbody></table><hr><h2 id="💻-三、典型应用场景"><a href="#💻-三、典型应用场景" class="headerlink" title="💻 三、典型应用场景"></a>💻 三、典型应用场景</h2><h3 id="1-操作系统安装与升级"><a href="#1-操作系统安装与升级" class="headerlink" title="1. 操作系统安装与升级"></a>1. 操作系统安装与升级</h3><ul><li>快速制作Windows 11安装盘，<strong>绕过硬件限制</strong>，在老电脑上部署新系统</li><li>为Linux爱好者提供<strong>持久化存储分区</strong>，保存系统配置与数据</li></ul><h3 id="2-系统急救与维护"><a href="#2-系统急救与维护" class="headerlink" title="2. 系统急救与维护"></a>2. 系统急救与维护</h3><ul><li>集成Hiren’s Boot CD等工具，构建<strong>应急修复盘</strong>，应对病毒攻击或系统崩溃</li><li>支持UEFI Shell环境启动，用于<strong>固件调试或低级修复</strong></li></ul><h3 id="3-特殊设备与场景适配"><a href="#3-特殊设备与场景适配" class="headerlink" title="3. 特殊设备与场景适配"></a>3. 特殊设备与场景适配</h3><ul><li>针对英特尔NUC读卡器等设备优化驱动识别，<strong>解决兼容性问题</strong></li><li>创建DOS启动盘刷写BIOS，<strong>支持非美式键盘布局</strong>（推荐FreeDOS）</li></ul><p><em>表：Rufus与其他主流启动盘工具对比</em>  </p><table><thead><tr><th><strong>功能</strong></th><th><strong>Rufus</strong></th><th>** balenaEtcher**</th><th><strong>Windows Media Tool</strong></th></tr></thead><tbody><tr><td>跨系统支持（Win&#x2F;Linux）</td><td>✔️</td><td>✔️</td><td>❌（仅Windows）</td></tr><tr><td>绕过Win11限制</td><td>✔️</td><td>❌</td><td>❌</td></tr><tr><td>持久化Linux分区</td><td>✔️</td><td>❌</td><td>❌</td></tr><tr><td>无需安装</td><td>✔️（便携版）</td><td>❌</td><td>❌</td></tr></tbody></table><hr><h2 id="📖-四、使用指南：三步完成启动盘制作"><a href="#📖-四、使用指南：三步完成启动盘制作" class="headerlink" title="📖 四、使用指南：三步完成启动盘制作"></a>📖 四、使用指南：三步完成启动盘制作</h2><ol><li><p><strong>准备阶段</strong>  </p><ul><li>下载所需系统ISO镜像（如Windows官网或Linux发行版站点）</li><li>插入≥8GB的U盘（<strong>数据将被清空，请提前备份</strong>）</li></ul></li><li><p><strong>配置Rufus参数</strong><br>  A[运行Rufus]<br>B[选择U盘设备]<br> C[点击“选择”加载ISO]<br> D[设置分区类型：<br>- 新电脑选GPT+UEFI<br>- 旧电脑选MBR+BIOS]<br> E[文件系统按需选择：<br>- 通用选FAT32<br>- &gt;4GB文件选NTFS]<br>启动制作与验证</p></li></ol><p>点击“开始”按钮，等待进度条完成（通常5-15分钟）</p><p>重启电脑，进入BIOS设置U盘为首选启动设备</p><p>❓ 五、常见问题与解决<br>U盘无法识别：<br>尝试更换USB接口或重启电脑，检查设备管理器驱动状态</p><p>ISO加载失败：<br>验证镜像完整性（校验哈希），或重新下载镜像文件</p><p>启动盘引导失败：<br>确认BIOS&#x2F;UEFI设置中启用USB启动，并匹配Rufus设置的分区方案</p><p>💎 六、持续进化与未来展望<br>Rufus始终保持高频更新，近期v4.8版本进一步优化了Windows镜像处理速度与DD模式兼容性。作为开源社区驱动的典范，它持续整合FreeDOS、Grub4DOS等组件，同时放弃对旧平台（如Windows 7）的支持，专注提升现代系统体验。</p><p>在系统部署工具激烈竞争的今天，Rufus凭借其极致的效率、无妥协的兼容性和用户至上的设计哲学，已成为技术人员和普通用户制作启动盘时的信赖之选。无论是安装新系统、修复旧设备还是构建便携工具库，这款仅数MB的小工具，总能以超乎预期的表现完成任务。</p><p><strong>下载地址:<a href="https://wwpi.lanzouu.com/iNZhY2yqnoej">https://wwpi.lanzouu.com/iNZhY2yqnoej</a></strong><br>  [1]: <a href="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/gwib/481X786/rs-1.png">https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/gwib/481X786/rs-1.png</a></p>]]></content>
       
       
+      <categories>
+          
+          <category> 软件推荐 </category>
+          
+      </categories>
+      
       
         <tags>
             
-            <tag> 系统安装 </tag>
+            <tag> 软件推荐 </tag>
             
-            <tag> 电脑工具 </tag>
+            <tag> 系统工具 </tag>
             
-            <tag> 免费工具 </tag>
+            <tag> Windows </tag>
             
         </tags>
       
@@ -496,14 +534,20 @@
         <content type="html"><![CDATA[<h1 id="WIN11官方镜像安装方法的步骤"><a href="#WIN11官方镜像安装方法的步骤" class="headerlink" title="WIN11官方镜像安装方法的步骤"></a>WIN11官方镜像安装方法的步骤</h1><hr><p>Windows 11 24H2于2024年10月发布，核心升级聚焦AI功能（如实时字幕翻译、AI超分辨率、Copilot深度集成）和性能优化（Rust内核模块、节能模式）。新增原生7z压缩支持、Wi-Fi 7连接、HDR壁纸及类Linux的sudo命令。企业版（LTSC 2024）精简预装应用并提供5-10年长期支持。需注意：强制要求CPU支持POPCNT指令集（2010年后设备通常满足），且初期存在旧驱动蓝屏、游戏反作弊兼容性问题，建议普通用户暂缓升级，企业用户可评估LTSC版本。</p><p>如果不使用其他人修改过的镜像，而想用官方的镜像，以往windows10及以下的刻录U盘PE系统就不适用于官方的windows11.iso文件了，一方面缺少引导，第二方面TPM2.0以及一些硬件要求无法跳过，导致安装后启动无法进入系统。</p><p>经过研究，发现一种新的安装官方的原生windows11镜像。<br>首先在官网下载安装助手<br>地址:<a href="https://www.microsoft.com/zh-cn/software-download/windows11">https://www.microsoft.com/zh-cn/software-download/windows11</a><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/YFEp/1779X822/%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE-20250614003222.png" alt="官网"><br>下载完后打开安装助手<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/sH4Q/819X720/rc3.png" alt="A1"><br>选择windows11或者家庭中文版均可以<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/Tb5u/819X720/%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE-20250614004300.png" alt="B2"><br>注意选择下载ISO镜像，才可以以以下步骤刻录到启动盘<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/sH4Q/819X720/rc3.png" alt="c1"><br>首先要使用一个项目工具，叫做Rufus，他可以直接制作windows11的安装镜像，只需要将镜像刻录到U盘后，将U盘插入电脑，开机后选择U盘启动，就可以自动进入windows11镜像的安装步骤了。<br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/gwib/481X786/rs-1.png" alt="此处输入图片的描述"></p><p>  只需要插入自己的U盘,选择再官网下载的镜像就可以将自己的U盘刻录成启动盘<br>  <font color=red>(注意，刻录镜像会格式化U盘的全部文件，请注意备份重要文件)</font><br>  刻录完成的U盘名称为以下状态，并且打开会有以下文件，证明刻录成功可以进行安装了。<br>  <img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/EEAA/440X129/image.png" alt="此处输入图片的描述"><br><img src="https://tc.z.wiki/autoupload/J0ngnLFNfqS2bFHe_MhAh2BvuYAawZX5suIpiCWjEvWyl5f0KlZfm6UsKj-HyTuv/20250614/XtFg/1520X190/image.png" alt="此处输入图片的描述"><br>后面还有激活的教程，也是篇幅问题下次再提，关于Rufus的下载链接在往期文章。</p>]]></content>
       
       
+      <categories>
+          
+          <category> 经验教程 </category>
+          
+      </categories>
+      
       
         <tags>
             
-            <tag> 系统安装 </tag>
+            <tag> 系统工具 </tag>
             
-            <tag> 官方 </tag>
+            <tag> Windows </tag>
             
-            <tag> 教程整理 </tag>
+            <tag> 踩坑修复 </tag>
             
         </tags>
       
@@ -519,14 +563,20 @@
         <content type="html"><![CDATA[<h1 id="WindowsCleaner：专治C盘爆红的开源清理工具"><a href="#WindowsCleaner：专治C盘爆红的开源清理工具" class="headerlink" title="WindowsCleaner：专治C盘爆红的开源清理工具"></a>WindowsCleaner：专治C盘爆红的开源清理工具</h1><h2 id="📦-简介"><a href="#📦-简介" class="headerlink" title="📦 简介"></a>📦 简介</h2><p><strong>WindowsCleaner</strong> 是一款完全开源免费的 Windows C 盘清理工具，专注于解决系统盘空间不足导致的”爆红”问题。该项目托管于 GitHub，以轻量化、高效安全为设计核心，无需付费即可自由使用和修改源码，是替代商业清理软件的理想选择。</p><hr><h2 id="⚙️-核心功能与特点"><a href="#⚙️-核心功能与特点" class="headerlink" title="⚙️ 核心功能与特点"></a>⚙️ 核心功能与特点</h2><h3 id="🔍-精准清理"><a href="#🔍-精准清理" class="headerlink" title="🔍 精准清理"></a>🔍 精准清理</h3><ul><li><strong>C盘深度清理</strong>：针对系统临时文件、日志、缓存等冗余数据定向扫描，彻底释放空间  </li><li><strong>多场景覆盖</strong>：支持清理 Windows Update 残留、错误报告、回收站固化文件等易忽略项</li></ul><h3 id="🛠️-辅助优化"><a href="#🛠️-辅助优化" class="headerlink" title="🛠️ 辅助优化"></a>🛠️ 辅助优化</h3><ul><li><strong>日志清理</strong>：一键清除系统日志，减少非必要占用  </li><li><strong>自定义规则</strong>：通过配置文件扩展清理逻辑，适应个性化需求（如保留特定文件类型）</li></ul><h3 id="✨-突出优势"><a href="#✨-突出优势" class="headerlink" title="✨ 突出优势"></a>✨ 突出优势</h3><ul><li><strong>开源免费</strong>：基于 MIT 许可，代码透明无后门，杜绝流氓软件行为  </li><li><strong>极简高效</strong>：Python 编写，无后台进程，资源占用低  </li><li><strong>多语言支持</strong>：内置多语言适配框架（含中文），本地化体验友好</li></ul><hr><h2 id="⚠️-系统要求"><a href="#⚠️-系统要求" class="headerlink" title="⚠️ 系统要求"></a>⚠️ 系统要求</h2><ul><li><strong>操作系统</strong>：Windows 10 及以上版本  </li><li><strong>依赖环境</strong>：Python 3.8（源码运行需安装,直接使用exe安装则无需安装python）</li></ul><h2 id="🚀-使用方法"><a href="#🚀-使用方法" class="headerlink" title="🚀 使用方法"></a>🚀 使用方法</h2><h3 id="1️⃣-源码运行（开发者推荐）"><a href="#1️⃣-源码运行（开发者推荐）" class="headerlink" title="1️⃣ 源码运行（开发者推荐）"></a>1️⃣ 源码运行（开发者推荐）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/darkmatter2048/WindowsCleaner  <span class="comment"># 克隆仓库</span></span><br><span class="line">pip install -r requirements.txt                            <span class="comment"># 安装依赖</span></span><br><span class="line">python main.py                                             <span class="comment"># 启动程序</span></span><br></pre></td></tr></table></figure><h3 id="2️⃣-下载安装运行"><a href="#2️⃣-下载安装运行" class="headerlink" title="2️⃣ 下载安装运行"></a>2️⃣ 下载安装运行</h3><ul><li><strong>地址1️⃣</strong>: <a href="https://github.com/darkmatter2048/WindowsCleaner">https://github.com/darkmatter2048/WindowsCleaner</a>（作者原链接，在release下载打包exe）</li><li><strong>地址2️⃣</strong>: <a href="https://wwt.lanzn.com/b03xje5uf">https://wwt.lanzn.com/b03xje5uf</a>（密码：4ar1）</li></ul><h3 id="运行截图"><a href="#运行截图" class="headerlink" title="运行截图"></a>运行截图</h3><ul><li><strong>运行正常模式与夜间模式</strong><br><img src="https://img1.tucang.cc/api/image/show/6ef02801e71ecc57491988750f16d653"><br><img src="https://img1.tucang.cc/api/image/show/8fb0ae52c7af480a48fd45f13e39a919"></li></ul>]]></content>
       
       
+      <categories>
+          
+          <category> 软件推荐 </category>
+          
+      </categories>
+      
       
         <tags>
             
-            <tag> 电脑工具 </tag>
+            <tag> 软件推荐 </tag>
             
-            <tag> 开源工具 </tag>
+            <tag> 系统工具 </tag>
             
-            <tag> 硬盘清理 </tag>
+            <tag> Windows </tag>
             
         </tags>
       
@@ -541,6 +591,12 @@
       
         <content type="html"><![CDATA[<h1 id="集成AI的超好用的PDF编辑器阅读器-PDFgear"><a href="#集成AI的超好用的PDF编辑器阅读器-PDFgear" class="headerlink" title="集成AI的超好用的PDF编辑器阅读器-PDFgear"></a>集成AI的超好用的PDF编辑器阅读器-PDFgear</h1><h2 id="📌-软件概述"><a href="#📌-软件概述" class="headerlink" title="📌 软件概述"></a>📌 软件概述</h2><p><strong>PDFgear</strong> 是一款<strong>免费、全功能、跨平台</strong>的 PDF 解决方案软件。它致力于为用户提供从阅读、编辑、转换、批注到 OCR 文字识别、表单填写、文档签名等一站式 PDF 处理体验。其设计注重<strong>简洁易用</strong>与<strong>强大功能</strong>的结合，支持 <strong>Windows, macOS, iOS</strong> 等多个主流操作系统。<br><img src="https://img1.tucang.cc/api/image/show/6038ee1860afd4f315c3f910dd490da6"></p><h2 id="🎯-核心优势"><a href="#🎯-核心优势" class="headerlink" title="🎯 核心优势"></a>🎯 核心优势</h2><ul><li><strong>完全免费：</strong> 核心功能无任何费用，无订阅压力。</li><li><strong>跨平台支持：</strong> 在电脑 (Windows&#x2F;macOS) 和手机 (iOS) 上提供一致体验。</li><li><strong>界面简洁直观：</strong> 易于上手，操作流畅。</li><li><strong>功能全面强大：</strong> 覆盖 PDF 处理的绝大多数需求。</li><li><strong>轻量快速：</strong> 启动和文件加载速度快。</li><li><strong>安全隐私：</strong> 本地处理文件，保障数据安全。</li></ul><h2 id="🛠️-核心功能介绍"><a href="#🛠️-核心功能介绍" class="headerlink" title="🛠️ 核心功能介绍"></a>🛠️ 核心功能介绍</h2><h3 id="📖-1-阅读与查看"><a href="#📖-1-阅读与查看" class="headerlink" title="📖 1. 阅读与查看"></a>📖 1. 阅读与查看</h3><ul><li><strong>流畅阅读：</strong> 快速打开和渲染大型 PDF 文件，翻页流畅。</li><li><strong>多种视图模式：</strong> 支持单页、双页、连续滚动等阅读模式。</li><li><strong>页面导航：</strong> 缩略图侧边栏、页面跳转、书签快速定位。</li><li><strong>缩放与适应：</strong> 灵活缩放页面，支持页面宽度、实际大小、适合高度&#x2F;宽度等自适应显示。</li><li><strong>全屏&#x2F;演示模式：</strong> 无干扰阅读或演示文档。</li><li><strong>夜间模式：</strong> 切换深色背景，减少长时间阅读的眼部疲劳。</li></ul><h3 id="✏️-2-编辑与修改"><a href="#✏️-2-编辑与修改" class="headerlink" title="✏️ 2. 编辑与修改"></a>✏️ 2. 编辑与修改</h3><ul><li><strong>文本编辑：</strong><ul><li>直接修改 PDF 中的现有文本内容（字体、大小、颜色）。</li><li>添加新文本到页面任意位置。</li></ul></li><li><strong>图像编辑：</strong><ul><li>插入新图片到 PDF。</li><li>替换、删除或调整现有图片的大小和位置。</li></ul></li><li><strong>页面管理：</strong><ul><li><strong>插入页面：</strong> 从其他 PDF 或空白页插入。</li><li><strong>删除页面：</strong> 删除不需要的页面。</li><li><strong>提取页面：</strong> 将选定页面保存为新 PDF。</li><li><strong>旋转页面：</strong> 90°&#x2F;180°&#x2F;270° 旋转。</li><li><strong>裁剪页面：</strong> 自定义裁剪区域。</li><li><strong>重新排序页面：</strong> 通过拖放调整页面顺序。</li><li><strong>拆分 PDF：</strong> 按页数范围或书签拆分文档。</li></ul></li></ul><h3 id="🗣️-3-批注与标注"><a href="#🗣️-3-批注与标注" class="headerlink" title="🗣️ 3. 批注与标注"></a>🗣️ 3. 批注与标注</h3><ul><li><strong>高亮文本：</strong> 标记重要内容（多种颜色可选）。</li><li><strong>下划线&#x2F;删除线：</strong> 标注文本。</li><li><strong>形状工具：</strong> 添加矩形、圆形、箭头、线条等（可自定义颜色、边框粗细、填充）。</li><li><strong>手绘涂鸦：</strong> 使用自由绘制工具进行标记。</li><li><strong>文本框注释：</strong> 添加包含详细说明的注释框。</li><li><strong>图章：</strong> 使用预设图章（如“已批准”、“机密”、“待办”）或创建自定义图章。</li><li><strong>注释管理：</strong> 查看、编辑、删除所有注释列表。</li></ul><h3 id="🔄-4-格式转换"><a href="#🔄-4-格式转换" class="headerlink" title="🔄 4. 格式转换"></a>🔄 4. 格式转换</h3><ul><li><strong>PDF 转其他格式：</strong><ul><li><strong>PDF 转 Word (.docx)：</strong> 保留文本格式和布局。</li><li><strong>PDF 转 Excel (.xlsx)：</strong> 有效提取表格数据。</li><li><strong>PDF 转 PowerPoint (.pptx)：</strong> 转换演示文稿。</li><li><strong>PDF 转 图片：</strong> 支持 JPG, PNG, TIFF, BMP 等格式（可转换整个文档或指定页面）。</li><li><strong>PDF 转 Text (.txt)：</strong> 提取纯文本内容。</li><li><strong>PDF 转 RTF：</strong> 保留基础格式的富文本。</li></ul></li><li><strong>其他格式转 PDF：</strong><ul><li>支持将 Word, Excel, PowerPoint, 图片 (JPG, PNG 等), Text, RTF 等常见格式<strong>一键转换为 PDF</strong>。</li></ul></li><li><strong>批量转换：</strong> 支持同时处理多个文件的转换任务，提高效率。</li></ul><h3 id="🔍-5-OCR-文字识别-光学字符识别"><a href="#🔍-5-OCR-文字识别-光学字符识别" class="headerlink" title="🔍 5. OCR 文字识别 (光学字符识别)"></a>🔍 5. OCR 文字识别 (光学字符识别)</h3><ul><li><strong>扫描件&#x2F;图片 PDF 转可搜索&#x2F;可编辑文本：</strong> 识别图像中的文字，使其可被搜索、选择和编辑。</li><li><strong>多语言支持：</strong> 支持识别多种语言的文字。</li><li><strong>识别精度高：</strong> 采用先进的 OCR 引擎，识别准确率高。</li><li><strong>创建可搜索 PDF：</strong> 为原本是图片的 PDF 添加文本层，使其内容可被搜索。</li><li><strong>（注：OCR 功能通常有免费页数限制，高级需求可能需要订阅）</strong></li></ul><h3 id="✍️-6-表单处理"><a href="#✍️-6-表单处理" class="headerlink" title="✍️ 6. 表单处理"></a>✍️ 6. 表单处理</h3><ul><li><strong>填写表单：</strong> 直接在 PDF 表单字段（文本框、复选框、单选按钮、下拉列表）中输入内容。</li><li><strong>创建表单 (基础)：</strong> 支持添加基本的可填写表单域（文本框、复选框、单选按钮）。</li><li><strong>保存&#x2F;打印填写结果：</strong> 保存填写好的表单或直接打印。</li></ul><h3 id="📝-7-签名"><a href="#📝-7-签名" class="headerlink" title="📝 7. 签名"></a>📝 7. 签名</h3><ul><li><strong>创建电子签名：</strong><ul><li>使用鼠标&#x2F;触控板绘制签名。</li><li>上传签名图片。</li><li>使用摄像头捕获手写签名。</li></ul></li><li><strong>添加签名到文档：</strong> 将创建好的签名放置到 PDF 页面的指定位置并调整大小。</li><li><strong>签署文档：</strong> 完成电子签名流程。</li></ul><h3 id="🔐-8-文档安全"><a href="#🔐-8-文档安全" class="headerlink" title="🔐 8. 文档安全"></a>🔐 8. 文档安全</h3><ul><li><strong>密码保护 (加密)：</strong><ul><li>为 PDF 设置打开密码，防止未经授权访问。</li><li>设置权限密码，限制打印、编辑、复制内容等操作。</li></ul></li><li><strong>移除密码：</strong> 输入正确密码后，可移除文档的密码保护或权限限制。</li></ul><h3 id="🤖-9-AI-功能-ChatWithPDF-特色亮点"><a href="#🤖-9-AI-功能-ChatWithPDF-特色亮点" class="headerlink" title="🤖 9. AI 功能 - ChatWithPDF (特色亮点)"></a>🤖 9. AI 功能 - ChatWithPDF (特色亮点)</h3><ul><li><strong>智能文档交互：</strong> 上传 PDF 后，可直接通过自然语言与文档内容“对话”。</li><li><strong>核心功能：</strong><ul><li><strong>内容总结：</strong> 快速获取文档要点、章节摘要。</li><li><strong>提问解答：</strong> 就文档内容提出问题，获取基于文档的精准答案（例如：“报告中第三季度的销售额是多少？”，“这篇文章的主要论点是什么？”）。</li><li><strong>信息提取：</strong> 查找特定数据、日期、人名等信息。</li><li><strong>翻译内容：</strong> 翻译文档中的特定段落或术语。</li></ul></li><li><strong>大幅提升阅读、研究和信息处理效率。</strong></li></ul><h2 id="🌐-平台支持"><a href="#🌐-平台支持" class="headerlink" title="🌐 平台支持"></a>🌐 平台支持</h2><table><thead><tr><th align="left">平台</th><th align="left">支持情况</th><th align="left">主要特点</th></tr></thead><tbody><tr><td align="left"><strong>Windows</strong></td><td align="left">✅ 完全支持</td><td align="left">功能最全的桌面版本。</td></tr><tr><td align="left"><strong>macOS</strong></td><td align="left">✅ 完全支持</td><td align="left">原生优化，与 macOS 体验无缝集成。</td></tr><tr><td align="left"><strong>iOS</strong></td><td align="left">✅ 完全支持</td><td align="left">强大的移动端 PDF 处理工具，功能丰富。</td></tr><tr><td align="left"><strong>Web</strong></td><td align="left">🚧 计划中</td><td align="left">未来可能提供在线轻量版服务。</td></tr></tbody></table><h2 id="💡-适用场景"><a href="#💡-适用场景" class="headerlink" title="💡 适用场景"></a>💡 适用场景</h2><ul><li>学生阅读、标注电子教材和论文。</li><li>上班族处理报告、合同、表单等办公文档。</li><li>研究人员阅读文献、做笔记、总结资料。</li><li>需要填写或签署 PDF 表单的个人或企业。</li><li>将纸质文档扫描&#x2F;拍照后转换为可编辑电子文档。</li><li>在不同格式（Word&#x2F;Excel&#x2F;PPT&#x2F;图片）与 PDF 之间进行转换。</li><li>对 PDF 文档进行加密保护或移除限制。</li><li><strong>需要快速理解、提炼或问答大型&#x2F;复杂 PDF 内容的用户（AI 功能）。</strong></li></ul><h2 id="🚀-如何开始使用"><a href="#🚀-如何开始使用" class="headerlink" title="🚀 如何开始使用"></a>🚀 如何开始使用</h2><ol><li><strong>访问官网：</strong> <a href="https://www.pdfgear.com/">https://www.pdfgear.com</a></li><li><strong>下载安装：</strong> 选择适合你操作系统（Windows&#x2F;macOS&#x2F;iOS）的版本下载并安装。</li><li><strong>打开 PDF：</strong> 安装完成后，打开 PDFgear，点击“打开文件”或直接将 PDF 拖入软件窗口。</li><li><strong>探索功能：</strong> 使用顶部工具栏或侧边栏按钮访问阅读、编辑、转换、批注、OCR、签名等各项功能。AI 功能通常在单独标签页或侧边栏入口。</li><li><strong>保存结果：</strong> 完成操作后，记得保存或导出修改后的 PDF 或转换后的文件。</li></ol><h2 id="📎-总结"><a href="#📎-总结" class="headerlink" title="📎 总结"></a>📎 总结</h2><p>PDFgear 凭借其<strong>完全免费、功能全面、跨平台</strong>以及创新的 <strong>AI 交互（ChatWithPDF）</strong> 特性，成为了个人用户和轻量办公场景下处理 PDF 文档的<strong>理想选择</strong>。无论是基础的阅读批注，还是复杂的编辑转换、OCR 识别、表单签署和安全加密，PDFgear 都能提供流畅高效的解决方案，极大地提升了 PDF 文档的处理体验和工作效率。强烈推荐给需要强大且免费 PDF 工具的用户尝试。</p>]]></content>
       
+      
+      <categories>
+          
+          <category> 软件推荐 </category>
+          
+      </categories>
       
       
         <tags>
@@ -563,6 +619,18 @@
         <content type="html"><![CDATA[]]></content>
       
       
+      <categories>
+          
+          <category> 归档 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 测试 </tag>
+            
+        </tags>
       
     </entry>
     
@@ -576,6 +644,18 @@
         <content type="html"><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>]]></content>
       
       
+      <categories>
+          
+          <category> 归档 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 测试 </tag>
+            
+        </tags>
       
     </entry>
     
