@@ -27812,6 +27812,970 @@ div#runtime {
   animation: gradient 15s ease infinite;
 }
 
+/* ==========================================================================
+   技能树页面（/skills/）
+   模板：themes/anzhiyu/layout/includes/page/skills.pug
+   数据：source/_data/skills.yml
+   脚本：themes/anzhiyu/source/js/anzhiyu/skills-tree.js
+   --------------------------------------------------------------------------
+   配色思路
+   - 骨架：沿用安知鱼的 --anzhiyu-* 变量，卡片 / 边框 / 文字全部跟主题走，
+     浅色深色都能自动适配，不改主题任何全局变量。
+   - 点缀：能美·库特莉亚芙卡的那点色 —— 亚麻色的头发（#D3AE7C 系）
+     配上天蓝色的眼睛（#5FB2E8 系），再留一点她那条白披风的暖白。
+     这两个色只出现在「边框、光晕、标签、连线」这些薄薄的一层上，
+     大面积仍是安知鱼的蓝，不会喧宾夺主。
+   - 四个分支各有一个主色，用 --sb-a / --sb-b 局部变量下发。
+   ========================================================================== */
+
+body[data-type="skills"] #page {
+  border: 0;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body[data-type="skills"] #page .page-title {
+  display: none;
+}
+
+body[data-type="skills"] #web_bg {
+  background: var(--anzhiyu-background);
+}
+
+/* 整页的局部调色板 */
+#skills-tree-page {
+  --stk-ink: var(--anzhiyu-fontcolor);
+  --stk-soft: var(--anzhiyu-secondtext);
+  --stk-line: var(--anzhiyu-card-border);
+  --stk-card: var(--anzhiyu-card-bg);
+  --stk-ok: #4fbf8b;
+  --stk-doing: var(--anzhiyu-main);
+  --stk-todo: #b3b7c6;
+
+  /* 能美色：亚麻发 / 天空眼 / 披风白 */
+  --kud-flax: #d3ae7c;
+  --kud-flax-soft: #efd9b6;
+  --kud-sky: #5fb2e8;
+  --kud-sky-soft: #9fd6f5;
+  --kud-white: #fbf6ee;
+
+  width: 100%;
+  position: relative;
+}
+
+/* ---------------------------- 封面 ---------------------------- */
+
+#skills-tree-page .stk-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 38px 40px 34px;
+  margin-bottom: 20px;
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 88% 8%, rgba(95, 178, 232, 0.55) 0%, rgba(95, 178, 232, 0) 55%),
+    radial-gradient(110% 130% at 12% 96%, rgba(211, 174, 124, 0.42) 0%, rgba(211, 174, 124, 0) 58%),
+    linear-gradient(135deg, #2b3a80 0%, #3f52b8 46%, #4a6ad9 74%, #6a7fe0 100%);
+  box-shadow: var(--anzhiyu-shadow-black);
+  isolation: isolate;
+}
+
+/* 数据里给了封面图：图压在最底下，上面盖一层同色系蒙版保证字好读 */
+#skills-tree-page .stk-cover.has-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#skills-tree-page .stk-cover.has-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 140% at 88% 8%, rgba(95, 178, 232, 0.34) 0%, rgba(95, 178, 232, 0) 58%),
+    radial-gradient(110% 130% at 12% 96%, rgba(211, 174, 124, 0.3) 0%, rgba(211, 174, 124, 0) 58%),
+    linear-gradient(90deg, rgba(20, 26, 54, 0.72) 0%, rgba(24, 32, 66, 0.5) 52%, rgba(28, 38, 78, 0.34) 100%);
+}
+
+/* 细网格：像技能树图纸 */
+#skills-tree-page .stk-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(150deg, rgba(0, 0, 0, 0.85), transparent 72%);
+  -webkit-mask-image: linear-gradient(150deg, rgba(0, 0, 0, 0.85), transparent 72%);
+}
+
+/* 右上角的「光」 */
+#skills-tree-page .stk-cover-glow {
+  position: absolute;
+  right: -70px;
+  top: -90px;
+  z-index: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.34) 0%, rgba(159, 214, 245, 0.16) 42%, transparent 70%);
+  pointer-events: none;
+}
+
+#skills-tree-page .stk-cover-body {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+#skills-tree-page .stk-cover-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  margin-bottom: 15px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#skills-tree-page .stk-cover-tip i {
+  font-size: 13px;
+  color: var(--kud-flax-soft);
+}
+
+#skills-tree-page .stk-cover-title {
+  margin: 0 0 10px;
+  font-size: 31px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px rgba(6, 10, 34, 0.4);
+}
+
+#skills-tree-page .stk-cover-desc {
+  margin: 0 0 20px;
+  max-width: 620px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+#skills-tree-page .stk-cover-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#skills-tree-page .stk-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 14px;
+}
+
+#skills-tree-page .stk-stat:first-child {
+  padding-left: 0;
+}
+
+#skills-tree-page .stk-stat b {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+#skills-tree-page .stk-stat span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#skills-tree-page .stk-stat-sep {
+  width: 1px;
+  height: 17px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* ---------------------------- 顶栏：进度 / 图例 / 筛选 ---------------------------- */
+
+#skills-tree-page .stk-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 13px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--stk-card);
+  border: 1px solid var(--stk-line);
+  box-shadow: var(--anzhiyu-shadow-border);
+}
+
+#skills-tree-page .stk-bar-track {
+  flex: 0 0 168px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--anzhiyu-secondbg);
+  overflow: hidden;
+}
+
+#skills-tree-page .stk-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--kud-sky), var(--anzhiyu-main) 55%, var(--kud-flax));
+  box-shadow: 0 0 10px rgba(95, 178, 232, 0.5);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#skills-tree-page .stk-bar-num {
+  font-size: 12.5px;
+  color: var(--stk-soft);
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+}
+
+#skills-tree-page .stk-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--stk-soft);
+}
+
+#skills-tree-page .stk-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#skills-tree-page .stk-lg i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+#skills-tree-page .stk-lg-done i {
+  background: var(--stk-ok);
+  box-shadow: 0 0 0 3px rgba(79, 191, 139, 0.16);
+}
+
+#skills-tree-page .stk-lg-doing i {
+  background: var(--stk-doing);
+  box-shadow: 0 0 0 3px rgba(66, 90, 239, 0.16);
+}
+
+#skills-tree-page .stk-lg-todo i {
+  background: var(--stk-todo);
+  box-shadow: 0 0 0 3px rgba(179, 183, 198, 0.18);
+}
+
+#skills-tree-page .stk-filter {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+#skills-tree-page .stk-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--stk-soft);
+  background: var(--anzhiyu-secondbg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#skills-tree-page .stk-chip:hover {
+  color: var(--anzhiyu-main);
+  border-color: rgba(66, 90, 239, 0.3);
+}
+
+#skills-tree-page .stk-chip.is-active {
+  color: #fff;
+  background: linear-gradient(120deg, var(--anzhiyu-main), #6a7fe0);
+  box-shadow: 0 4px 12px -4px rgba(66, 90, 239, 0.55);
+}
+
+/* ---------------------------- 分支 ---------------------------- */
+
+#skills-tree-page .stk-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 分支内的连线层：铺满卡片，压在节点下面 */
+#skills-tree-page .stk-branch-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+#skills-tree-page .stk-wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wire-color, var(--anzhiyu-main)) 26%, var(--stk-line));
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 2000);
+  stroke-dashoffset: var(--len, 2000);
+  animation: stk-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#skills-tree-page .stk-wire.is-lit {
+  stroke: var(--wire-color, var(--anzhiyu-main));
+  stroke-opacity: 0.72;
+}
+
+#skills-tree-page .stk-wire-spine {
+  stroke-width: 1.5;
+  stroke: color-mix(in srgb, var(--wire-color, var(--anzhiyu-main)) 52%, var(--stk-line));
+  stroke-opacity: 0.85;
+}
+
+@keyframes stk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+#skills-tree-page .stk-branch {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 20px 18px;
+  border-radius: 16px;
+  background: var(--stk-card);
+  border: 1px solid var(--stk-line);
+  box-shadow: var(--anzhiyu-shadow-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 分支左侧一道很淡的色带，跟主色呼应 */
+#skills-tree-page .stk-branch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--sb-a), var(--sb-b));
+  opacity: 0.75;
+}
+
+#skills-tree-page .stk-branch:hover {
+  border-color: color-mix(in srgb, var(--sb-a) 34%, var(--stk-line));
+}
+
+/* 分支头 */
+#skills-tree-page .stk-root {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  padding: 2px 0 0;
+}
+
+#skills-tree-page .stk-root-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, var(--sb-a), var(--sb-b));
+  box-shadow: 0 7px 16px -7px color-mix(in srgb, var(--sb-a) 78%, transparent);
+  position: relative;
+}
+
+/* 一点点高光，跟图标里的柔光对齐 */
+#skills-tree-page .stk-root-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: radial-gradient(circle at 76% 16%, rgba(255, 255, 255, 0.42), transparent 58%);
+  pointer-events: none;
+}
+
+#skills-tree-page .stk-root-icon img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+#skills-tree-page .stk-root-text {
+  min-width: 0;
+}
+
+#skills-tree-page .stk-root-en {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--stk-soft);
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+#skills-tree-page .stk-root-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--stk-ink);
+  line-height: 1.5;
+}
+
+#skills-tree-page .stk-root-desc {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--stk-soft);
+  max-width: 460px;
+}
+
+#skills-tree-page .stk-root-count {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  font-size: 11px;
+  color: var(--stk-soft);
+  font-variant-numeric: tabular-nums;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--anzhiyu-secondbg);
+}
+
+#skills-tree-page .stk-root-count b {
+  color: var(--sb-a);
+  font-weight: 700;
+}
+
+/* ---------------------------- 节点 ---------------------------- */
+
+#skills-tree-page .stk-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+#skills-tree-page .stk-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--anzhiyu-secondbg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease,
+    background 0.22s ease, box-shadow 0.22s ease;
+}
+
+#skills-tree-page .stk-node:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--sb-a) 38%, transparent);
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--sb-a) 60%, transparent);
+}
+
+#skills-tree-page .stk-node:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sb-a) 30%, transparent);
+}
+
+#skills-tree-page .stk-node.is-selected {
+  border-color: var(--sb-a);
+  background: color-mix(in srgb, var(--sb-a) 8%, var(--stk-card));
+}
+
+/* 被筛选/搜索藏起来的 */
+#skills-tree-page .stk-node.is-hidden {
+  display: none;
+}
+
+#skills-tree-page .stk-node-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  transition: transform 0.22s ease, filter 0.25s ease;
+}
+
+#skills-tree-page .stk-node-icon img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: block;
+}
+
+#skills-tree-page .stk-node-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+#skills-tree-page .stk-node-sub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* 未点亮的节点：压暗、略带灰 */
+#skills-tree-page .stk-node[data-state="todo"] .stk-node-icon {
+  filter: grayscale(0.30);
+  opacity: 0.9;
+}
+
+#skills-tree-page .stk-node:hover .stk-node-icon {
+  transform: scale(1.05);
+}
+
+/* 状态角标：贴在图标右下角 */
+#skills-tree-page .stk-node-state {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 8.5px;
+  line-height: 1;
+  color: #fff;
+  background: var(--stk-todo);
+  border: 2px solid var(--stk-card);
+  box-sizing: content-box;
+  pointer-events: none;
+}
+
+#skills-tree-page .stk-node-state i {
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+#skills-tree-page .stk-node[data-state="done"] .stk-node-state {
+  background: var(--stk-ok);
+}
+
+#skills-tree-page .stk-node[data-state="doing"] .stk-node-state {
+  background: var(--sb-a);
+}
+
+#skills-tree-page .stk-node-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--stk-ink);
+  max-width: 100%;
+  word-break: break-word;
+  width: 100%;
+}
+
+[data-theme="dark"] #skills-tree-page .stk-node-state {
+  border-color: var(--stk-card);
+}
+
+#skills-tree-page .stk-node[data-state="todo"] .stk-node-name {
+  color: var(--stk-soft);
+  font-weight: 500;
+}
+
+/* 等级小点 */
+#skills-tree-page .stk-node-pips {
+  display: flex;
+  gap: 3px;
+  justify-content: flex-start;
+}
+
+#skills-tree-page .stk-node-pips i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--stk-line);
+  transition: background 0.3s ease;
+}
+
+#skills-tree-page .stk-node[data-state="done"] .stk-node-pips i.on {
+  background: var(--stk-ok);
+}
+
+#skills-tree-page .stk-node[data-state="doing"] .stk-node-pips i.on {
+  background: var(--sb-a);
+}
+
+#skills-tree-page .stk-node[data-state="todo"] .stk-node-pips i.on {
+  background: var(--stk-todo);
+}
+
+#skills-tree-page .stk-node-lv {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--stk-soft);
+  opacity: 0.8;
+}
+
+/* 点亮时的呼吸一下 */
+@keyframes stk-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#skills-tree-page .stk-node.is-pop {
+  animation: stk-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------- 详情卡 ---------------------------- */
+
+#skills-tree-page .stk-detail {
+  margin-top: 18px;
+  border-radius: 16px;
+  background: var(--stk-card);
+  border: 1px solid var(--stk-line);
+  box-shadow: var(--anzhiyu-shadow-border);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+#skills-tree-page .stk-detail[data-empty="0"] {
+  border-color: color-mix(in srgb, var(--stk-active, var(--anzhiyu-main)) 34%, var(--stk-line));
+}
+
+#skills-tree-page .stk-detail-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 26px 18px;
+  font-size: 12.5px;
+  color: var(--stk-soft);
+}
+
+#skills-tree-page .stk-detail-empty i {
+  font-size: 14px;
+  color: var(--kud-flax);
+}
+
+#skills-tree-page .stk-detail-body {
+  display: none;
+}
+
+#skills-tree-page .stk-detail[data-empty="0"] .stk-detail-empty {
+  display: none;
+}
+
+#skills-tree-page .stk-detail[data-empty="0"] .stk-detail-body {
+  display: block;
+  padding: 20px 22px 22px;
+  animation: stk-fade 0.32s ease;
+}
+
+@keyframes stk-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#skills-tree-page .stk-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#skills-tree-page .stk-detail-icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--anzhiyu-secondbg);
+}
+
+#skills-tree-page .stk-detail-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#skills-tree-page .stk-detail-title {
+  min-width: 0;
+  flex: 1;
+}
+
+#skills-tree-page .stk-detail-branch {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--stk-soft);
+  line-height: 1.5;
+}
+
+#skills-tree-page .stk-detail-name {
+  margin: 1px 0 3px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--stk-ink);
+}
+
+#skills-tree-page .stk-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: var(--stk-soft);
+}
+
+#skills-tree-page .stk-detail-meta em {
+  font-style: normal;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+#skills-tree-page .stk-detail-meta em.m-done {
+  color: #2f8f66;
+  background: rgba(79, 191, 139, 0.12);
+  border: 1px solid rgba(79, 191, 139, 0.32);
+}
+
+#skills-tree-page .stk-detail-meta em.m-doing {
+  color: var(--stk-active, var(--anzhiyu-main));
+  background: color-mix(in srgb, var(--stk-active, var(--anzhiyu-main)) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stk-active, var(--anzhiyu-main)) 34%, transparent);
+}
+
+#skills-tree-page .stk-detail-meta em.m-todo {
+  color: var(--stk-soft);
+  background: var(--anzhiyu-secondbg);
+  border: 1px solid var(--stk-line);
+}
+
+#skills-tree-page .stk-detail-meta .m-star {
+  color: var(--kud-flax);
+  letter-spacing: 0.08em;
+}
+
+#skills-tree-page .stk-detail-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--stk-soft);
+  background: var(--anzhiyu-secondbg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#skills-tree-page .stk-detail-close:hover {
+  color: #fff;
+  background: var(--stk-active, var(--anzhiyu-main));
+}
+
+#skills-tree-page .stk-detail-desc {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--stk-soft);
+}
+
+#skills-tree-page .stk-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#skills-tree-page .stk-detail-tags span {
+  font-size: 11px;
+  line-height: 1.9;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: var(--stk-soft);
+  background: var(--anzhiyu-secondbg);
+  border: 1px solid var(--stk-line);
+}
+
+/* ---------------------------- 脚注 ---------------------------- */
+
+#skills-tree-page .stk-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--stk-line);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--stk-soft);
+  opacity: 0.85;
+}
+
+#skills-tree-page .stk-foot i {
+  margin-top: 3px;
+  flex: none;
+  color: var(--kud-flax);
+}
+
+/* ---------------------------- 深色 ---------------------------- */
+
+[data-theme="dark"] #skills-tree-page .stk-cover {
+  background:
+    radial-gradient(120% 140% at 88% 8%, rgba(95, 178, 232, 0.4) 0%, rgba(95, 178, 232, 0) 55%),
+    radial-gradient(110% 130% at 12% 96%, rgba(211, 174, 124, 0.3) 0%, rgba(211, 174, 124, 0) 58%),
+    linear-gradient(135deg, #1a2140 0%, #26305e 46%, #303f7d 74%, #3d4c94 100%);
+}
+
+[data-theme="dark"] #skills-tree-page .stk-node {
+  background: var(--anzhiyu-secondbg);
+}
+
+[data-theme="dark"] #skills-tree-page .stk-node.is-selected {
+  background: color-mix(in srgb, var(--sb-a) 18%, var(--stk-card));
+}
+
+[data-theme="dark"] #skills-tree-page .stk-detail-meta em.m-done {
+  color: #7ddcae;
+}
+
+/* ---------------------------- 手机 ---------------------------- */
+
+@media screen and (max-width: 900px) {
+  #skills-tree-page .stk-branch {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #skills-tree-page .stk-root-count {
+    position: static;
+    margin-left: auto;
+    align-self: flex-start;
+  }
+
+  #skills-tree-page .stk-wires {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #skills-tree-page .stk-cover {
+    padding: 26px 20px 24px;
+    border-radius: 16px;
+  }
+
+  #skills-tree-page .stk-cover-title {
+    font-size: 23px;
+  }
+
+  #skills-tree-page .stk-bar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  #skills-tree-page .stk-bar-track {
+    flex: 1 1 100%;
+  }
+
+  #skills-tree-page .stk-filter {
+    margin-left: 0;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  #skills-tree-page .stk-branch {
+    padding: 15px 14px;
+    border-radius: 14px;
+  }
+
+  #skills-tree-page .stk-nodes {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
+  #skills-tree-page .stk-node {
+    padding: 11px 6px 9px;
+  }
+
+  #skills-tree-page .stk-node-icon,
+  #skills-tree-page .stk-node-icon img {
+    width: 40px;
+    height: 40px;
+  }
+
+  #skills-tree-page .stk-detail[data-empty="0"] .stk-detail-body {
+    padding: 16px 15px 18px;
+  }
+
+  #skills-tree-page .stk-detail-icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #skills-tree-page .stk-wire,
+  #skills-tree-page .stk-node,
+  #skills-tree-page .stk-bar-fill {
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
 #skills-tags-group-all {
   display: flex;
   transform: rotate(0);

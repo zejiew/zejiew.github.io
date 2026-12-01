@@ -179,6 +179,7 @@
     var root = document.getElementById("devlog-page");
     if (!root) return;
     page = root;
+    root.setAttribute("data-dv-init", "1");
 
     root.addEventListener("change", function (e) {
       var input = e.target;
