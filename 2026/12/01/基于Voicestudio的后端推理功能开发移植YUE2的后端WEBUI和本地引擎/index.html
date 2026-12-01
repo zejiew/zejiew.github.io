@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="Zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎 | 能美的秘密据点</title><meta name="keywords" content="云端部署,项目开发"><meta name="author" content="zejiew"><meta name="copyright" content="zejiew"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎"><meta name="application-name" content="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎"><meta property="og:url" content="http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/index.html"><meta property="og:site_name" content="能美的秘密据点"><meta property="og:description" content="YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结一、项目背景与架构设计1.1 项目目标基于 YuE2 Studio 4.0.0（作者 timoncool，MIT 协议）便携版进行源码级二次开发，解决两个核心痛点：  全量简体中文本地化：修复默认语言识别缺陷，补全后"><meta property="og:locale" content="Zh-CN"><meta property="og:image" content="https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png"><meta property="article:author" content="zejiew"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png"><meta name="description" content="YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结一、项目背景与架构设计1.1 项目目标基于 YuE2 Studio 4.0.0（作者 timoncool，MIT 协议）便携版进行源码级二次开发，解决两个核心痛点：  全量简体中文本地化：修复默认语言识别缺陷，补全后"><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/"><link rel="preconnect" href="//cdn.cbd.int"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: undefined,
+  postHeadAiDescription: {"enable":true,"gptName":"AnZhiYu","mode":"local","switchBtn":false,"btnLink":"https://afdian.net/item/886a79d4db6711eda42a52540025c377","randomNum":3,"basicWordCount":1000,"key":"xxxx","Referer":"https://xx.xx/"},
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: undefined,
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: {"source":3},
+  friends_vue_info: undefined,
+  navMusic: true,
+  mainTone: undefined,
+  authorStatus: {"skills":["🤖 一位业余技术研究爱好者","🔍 知识与资源的收集砖家","🎸 吉他尤克里里乐器通修","🔨 无情的制谱机器","📸 航拍街拍风光拍摄影爱好者","🦾 生成式AI、音频、图像AI爱好者","🧱 小组任务顶级发动机","💐 文学热爱者","🌏 热情的好心人"]},
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: zejiew","link":"链接: ","source":"来源: 能美的秘密据点","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: '能美的秘密据点',
+  title: '基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎',
+  postAI: '',
+  pageFillDescription: 'YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结, 一、项目背景与架构设计, 1.1 项目目标, 1.2 核心三层架构, 1.3 云端化技术选型与改造路线, 二、核心模块开发与代码实现, 2.1 简体中文本地化与构建环境打通, 2.2 后端内置静态页面托管（P0）, 2.3 远端引擎面板与本地硬件推断解耦（P1–P2）, 三、Cloud Studio 自动化部署与仓库工程化, 3.1 自动化脚本体系, 3.2 双仓库工程化拆分, 四、Linux 容器联调与关键问题排查, 五、交付清单、能力对照与后续规划, 5.1 交付物与工程指标, 5.2 改造前后能力对照, 5.3 当前状态与后续待办汉化与云端化开发总结一项目背景与架构设计项目目标基于作者协议便携版进行源码级二次开发解决两个核心痛点全量简体中文本地化修复默认语言识别缺陷补全后端下发文案与原生窗口标题的中文适配低显存设备云端推理改造原版软件依赖本地显存的显卡运行本机环境为显存参考的前后端分离与同源托管思路通过后端补丁与自动化脚本将其改造为支持无头容器部署浏览器直接访问及远程引擎连接的架构核心三层架构并非单体桌面程序而是由三层松耦合进程组成桌面壳桌面端渲染外壳核心控制面配置管理模型调度曲库个标准端点推理引擎音频合成分轨转录乐谱生成与之间通过纯协议通信且源码中预留了环境变量这一干净的进程边界是实现后端与引擎整体上云的技术基础云端化技术选型与改造路线直接将原版程序搬入容器如存在三个架构阻塞无桌面壳时无前端页面默认依赖在启动时调用注入前端资源无窗口模式下访问根路径仅返回提示文本没有网络访问开启死锁接口默认仅允许请求调用容器环境下无法从外部通过接口开启全网卡监听反向代理与本地硬件假设网关会重写触发后端防校验并返回同时服务端默认读取本机显存数据来限制音轨数并守护本地引擎进程为避免引入额外的反向代理和复杂请求头配置确立了同源托管渐进式改造路线后端直出让直接从磁盘目录托管前端构建产物实现页面与同源天然规避并补齐无头环境启动变量配置可视化将环境变量暴露为设置面板项支持远程引擎地址配置与连通性探测推理链路解耦在远端引擎模式下屏蔽本地显卡显存推断与本地引擎守护拉起逻辑二核心模块开发与代码实现简体中文本地化与构建环境打通排查源码发现上游仓库已内置完整的条简体中文翻译但的初始化逻辑存在遗漏仅自动识别其余非缓存环境一律回退至语言自动识别修复修改按系统语言自动匹配同步更新属性以修正中文字体与断行规则后端下发文案补译新增映射表并在与中接入将后端随模型列表下发的英文说明如转换为中文补译等项专业参数标签保留品牌名量化后缀如及曲风提示词原文采用英文原词中文释义格式以保障生成质量原生窗口标题适配修改多语言字典及新增权限将窗口标题动态设置为本地歌曲配可编辑乐谱构建链配置配置国内镜像源解决依赖拉取超时通过注入与环境解决编译依赖使用输出生产环境独立可执行文件后端内置静态页面托管改造与使支持脱离独立提供双路径前端资产加载保留桌面壳内存注入的最高优先级未注入时自动回退至磁盘目录读取由或设置项指定精确路由回退对无扩展名的前端路由如回退返回对带扩展名但不存在的静态资源如严格返回防止浏览器因解析报错而掩盖真实资源缺失问题新增环境变量与状态字段指定前端目录路径启动时直接监听并生成访问密钥解开无头环境网络配置死锁允许反向代理域名白名单放行经过网关转发的合法请求状态接口新增字段远端引擎面板与本地硬件推断解耦在哪里做歌设置面板前端新增与挂载于设置本地引擎顶部多语言文件各新增条文案后端在中将改造为支持热切换新增引擎地址的读取保存与探测接口并在中同步注册个工具及操作日志六态连通性探测保存前提供独立探测接口直接校验目标是否同时包含与字段而非仅依赖返回区分六种状态切向远端时自动停止本机引擎以释放本地显存网络设置项可视化将保存前强制校验目录内存在否则返回与纳入配置持久化保持环境变量配置文件优先级存在环境变量时前端输入框自动置灰锁定远端推理逻辑修正在远端模式下跳过本机显存检测直接按请求音轨数执行守护进程与重启逻辑在后台健康检查循环中增加守卫条件防止远端引擎因网络波动超时而误触发本机加载权重三自动化部署与仓库工程化自动化脚本体系在目录下构建了三套无头部署脚本实现从源码拉取到启动的全流程自动化自动安装系统依赖检查并升级工具链构建前端与后端提取推理引擎并生成访问密钥注入等环境变量一键拉起后端与引擎自动拼接并打印公网访问含鉴权参数独立的推理引擎安装脚本支持断点续传双模式解包动态库检查及启动自检双仓库工程化拆分汉化桌面版仓库提交个文件剔除示例音频与截图体积保留完整汉化源码云端部署版仓库最新提交个文件推送前核验全部处编译期宏引用路径保留与并通过验证可独立构建配套技术文档编写汉化说明行云端后端架构说明行完整部署教程行含模型实测体积校准与计费优化策略及工具文档行四容器联调与关键问题排查在真实环境部署过程中定位并修复了个跨平台与工程化缺陷问题现象根因定位解决方案脚本报错找不到安装脚本正则匹配而实际文件名为连字符导致前置步骤静默中断且默认拉取上游已升至存在协议不兼容风险修正匹配规则为将默认下载版本锁定为源码对应的补充缺失二进制时的明确排查提示下直接报错退出上游硬编码修改为通用由自动解析当前宿主平台编译依赖失败容器预装低于原脚本仅判断存在即跳过更新引入语义化数字分段版本比较函数低于时自动执行并优先挂载服务正常监听但无推理引擎通过获取下载链接触发未认证次小时限流返回空值后脚本未报错退出新增绕过直接拼接直链下载并做启动校验设置项修改重启后不生效中调用顺序排在之前读取了未加载配置文件的默认值调整初始化顺序确保完成配置加载后再执行引擎未安装时误报端口冲突设置面板文案与逻辑相反仅凭即判定端口被另一个副本占用面板提示误写环境变量优先于设置项修复设置面板提示逻辑仅在非本机环境变量生效时提示保存覆盖提交明确端口冲突判定需结合实际端口探测显卡加载模型显存余量极紧权重在可用显存下需常驻仅余缓冲且存在转换开销易触发在云端模型配置中改用量化权重常驻约兼顾音质与推理稳定性五交付清单能力对照与后续规划交付物与工程指标类别交付物关键指标说明桌面端主程序含全量汉化云端引擎设置静态服务能力代码仓库完整源码与部署脚本后端单元测试通过前端测试通过自动化脚本覆盖依赖安装工具链升级编译引擎直链下载与一键启动技术文档篇完整文档合计行覆盖架构原理规范与实操改造前后能力对照功能维度上游原版改造后版本默认语言仅识别俄语中文系统默认英文自动识别系统语言中文环境开箱即简体中文独立托管仅支持桌面壳内存注入支持与设置项指定磁盘目录直出无头环境网络访问需在手动开启容器环境死锁支持启动即监听反向代理兼容性网关改写后触发拦截支持白名单放行反代流量远端引擎配置仅支持底层环境变量提供图形化在哪里做歌设置面板六态探测接口及个工具远端模式资源调度仍读取本机限制音轨自动跳过本地显卡检测屏蔽本地引擎误拉起逻辑当前状态与后续待办引擎补装与验证在云端工作区同步最新仓库代码执行完成提取重启确认日志输出并将模型切换为完成首曲生成实测仓库与本机环境清理在将默认分支由临时测试分支切换为并清理旧分支恢复本机全局证书校验技术债迭代增强远端接口使其主动上报远端显存容量与量化能力实现本机连接远端引擎时的精准音轨数控制修正中的启发式报错逻辑避免引擎未就绪时误报端口占用补充真实出歌耗时基准数据至部署教程并重新打包包含最新文案修复的可执行文件以客户端自带功能开发的连接器部署运行输出解锁后正常运行完成',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-01 23:32:16',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+
+          if (t === undefined) {
+            if (isLightMode) activateLightMode()
+            else if (isDarkMode) activateDarkMode()
+            else if (isNotSpecified || hasNoSupport) {
+              const now = new Date()
+              const hour = now.getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else if (t === 'light') activateLightMode()
+          else activateDarkMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.3.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="https://cloudflare-imgbed-dxy.pages.dev/file/1745950453548_33145.png"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.getElementById('loading-box').classList.add("loaded");
+  },
+  initLoading: () => {
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+window.addEventListener('load',()=> { preloader.endLoading() })
+setTimeout(function(){preloader.endLoading();},10000)
+
+if (true) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><div class="back-home-button"><i class="anzhiyufont anzhiyu-icon-grip-vertical"></i><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">能美的秘密据点</div><div class="back-menu-list"><a class="back-menu-item" href="https://kudryavka.top" title="能美的秘密据点"><img class="back-menu-item-icon" src="/img/favicon.ico" alt="能美的秘密据点"/><span class="back-menu-item-text">能美的秘密据点</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">小工具项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://tools.kudryavka.top" title="牢周工具箱"><img class="back-menu-item-icon" src="https://picture.zejiewdp.kdns.fr/file/1793830885615_淡紫礼帽下的慵懒少女.png" alt="牢周工具箱"/><span class="back-menu-item-text">牢周工具箱</span></a><a class="back-menu-item" target="_blank" rel="noopener" href="https://movie.kudryavka.top" title="牢周私人影院"><img class="back-menu-item-icon" src="https://picture.zejiewdp.kdns.fr/file/1793826582244_31107efa35bac1defadde0a7967978c0.jpg" alt="牢周私人影院"/><span class="back-menu-item-text">牢周私人影院</span></a></div></div></div></div><a id="site-name" href="/" accesskey="h"><div class="title">能美的秘密据点</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 要闻直通</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友情链接</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 休闲娱乐</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/?id=18541680699&amp;server=netease"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/bangumis/"><i class="anzhiyufont anzhiyu-icon-bilibili faa-tada" style="font-size: 0.9em;"></i><span> 追番页</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/air-conditioner/"><i class="anzhiyufont anzhiyu-icon-fan faa-tada" style="font-size: 0.9em;"></i><span> 小空调</span></a></li></ul></div><div class="menus_item"><a class="site-page faa-parent animated-hover" href="/devlog/"><span> 开发日志</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 趣闻闲语</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button only-home" id="travellings_button" title="随机前往一个开往项目网站"><a class="site-page" onclick="anzhiyu.totraveling()" title="随机前往一个开往项目网站" href="javascript:void(0);" rel="external nofollow" data-pjax-state="external"><i class="anzhiyufont anzhiyu-icon-train"></i></a></div><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><div class="nav-button" id="search-button"><a class="site-page social-icon search" href="javascript:void(0);" title="搜索🔍" accesskey="s"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span> 搜索</span></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://cloudflare-imgbed-dxy.pages.dev/file/1748241038163_微信图片_20250526143017.jpg" target="_blank"><img class="post-qr-code-img" alt="微信" src="https://cloudflare-imgbed-dxy.pages.dev/file/1748241038163_微信图片_20250526143017.jpg"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://cloudflare-imgbed-dxy.pages.dev/file/1748241043421_微信图片_20250526143011.jpg" target="_blank"><img class="post-qr-code-img" alt="支付宝" src="https://cloudflare-imgbed-dxy.pages.dev/file/1748241043421_微信图片_20250526143011.jpg"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> 最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI%E8%AF%AD%E9%9F%B3/" style="font-size: 1.05rem;">AI语音<sup>3</sup></a><a href="/tags/Cloudflare/" style="font-size: 1.05rem;">Cloudflare<sup>2</sup></a><a href="/tags/Hexo/" style="font-size: 1.05rem;">Hexo<sup>2</sup></a><a href="/tags/Python/" style="font-size: 1.05rem;">Python<sup>3</sup></a><a href="/tags/Windows/" style="font-size: 1.05rem;">Windows<sup>5</sup></a><a href="/tags/%E4%BA%91%E7%AB%AF%E9%83%A8%E7%BD%B2/" style="font-size: 1.05rem;">云端部署<sup>5</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2%E5%B7%A5%E5%85%B7/" style="font-size: 1.05rem;">博客工具<sup>3</sup></a><a href="/tags/%E5%BC%80%E5%8F%91%E8%AE%B0%E5%BD%95/" style="font-size: 1.05rem;">开发记录<sup>7</sup></a><a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/" style="font-size: 1.05rem;">效率工具<sup>3</sup></a><a href="/tags/%E6%B5%8B%E8%AF%95/" style="font-size: 1.05rem;">测试<sup>3</sup></a><a href="/tags/%E7%A1%AC%E4%BB%B6%E6%8A%98%E8%85%BE/" style="font-size: 1.05rem;">硬件折腾<sup>2</sup></a><a href="/tags/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E5%85%B7/" style="font-size: 1.05rem;">系统工具<sup>4</sup></a><a href="/tags/%E8%B8%A9%E5%9D%91%E4%BF%AE%E5%A4%8D/" style="font-size: 1.05rem;">踩坑修复<sup>5</sup></a><a href="/tags/%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90/" style="font-size: 1.05rem;">软件推荐<sup>7</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" style="font-size: 1.05rem;">项目开发<sup>1</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">十一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">15</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/08/"><span class="card-archive-list-date">八月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/01/"><span class="card-archive-list-date">一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/06/"><span class="card-archive-list-date">六月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">5</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2025/04/"><span class="card-archive-list-date">四月 2025</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div><div class="console-btn-item" id="consoleMusic" onclick="anzhiyu.musicToggle()" title="音乐开关"><a class="music-switch"><i class="anzhiyufont anzhiyu-icon-music"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" itemprop="url">项目开发</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/%E4%BA%91%E7%AB%AF%E9%83%A8%E7%BD%B2/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>云端部署</span></a><a class="article-meta__tags" href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>项目开发</span></a></span></div></div><h1 class="post-title" itemprop="name headline">基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-12-01T15:32:16.165Z" title="更新于 2026-12-01 23:32:16">2026-12-01</time></span></div><div class="meta-secondline"><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为广州"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>广州</span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src="https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png"></div></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/"><header><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" itemprop="url">项目开发</a><a href="/tags/%E4%BA%91%E7%AB%AF%E9%83%A8%E7%BD%B2/" tabindex="-1" itemprop="url">云端部署</a><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" tabindex="-1" itemprop="url">项目开发</a><h1 id="CrawlerTitle" itemprop="name headline">基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">zejiew</span><time itemprop="dateCreated datePublished" datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time><time itemprop="dateCreated datePublished" datetime="2026-12-01T15:32:16.165Z" title="更新于 2026-12-01 23:32:16">2026-12-01</time></header><h1 id="YuE2-Studio-4-0-0-汉化与-Cloud-Studio-云端化开发总结"><a href="#YuE2-Studio-4-0-0-汉化与-Cloud-Studio-云端化开发总结" class="headerlink" title="YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结"></a>YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结</h1><h2 id="一、项目背景与架构设计"><a href="#一、项目背景与架构设计" class="headerlink" title="一、项目背景与架构设计"></a>一、项目背景与架构设计</h2><h3 id="1-1-项目目标"><a href="#1-1-项目目标" class="headerlink" title="1.1 项目目标"></a>1.1 项目目标</h3><p>基于 <strong>YuE2 Studio 4.0.0</strong>（作者 timoncool，MIT 协议）便携版进行源码级二次开发，解决两个核心痛点：</p>
+<ol>
+<li><strong>全量简体中文本地化</strong>：修复默认语言识别缺陷，补全后端下发文案与原生窗口标题的中文适配。</li>
+<li><strong>低显存设备云端推理改造</strong>：原版软件依赖本地 6 GB+ 显存的 NVIDIA 显卡运行（本机环境为 RTX 3050 Laptop 4 GB 显存）。参考 VoiceStudio 的前后端分离与同源托管思路，通过 Rust 后端补丁与自动化脚本，将其改造为支持 <strong>Cloud Studio 无头容器部署（浏览器直接访问 WebUI）</strong> 及 <strong>远程引擎连接</strong> 的架构。</li>
+</ol>
+<h3 id="1-2-核心三层架构"><a href="#1-2-核心三层架构" class="headerlink" title="1.2 核心三层架构"></a>1.2 核心三层架构</h3><p>YuE2 Studio 并非单体桌面程序，而是由三层松耦合进程组成：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Tauri 桌面壳 (Windows WebView2)       ← 桌面端 UI 渲染外壳</span><br><span class="line">      │ HTTP</span><br><span class="line">music-server (Rust / Axum, :8791)    ← 核心控制面：配置管理、模型调度、曲库、MCP、API</span><br><span class="line">      │ HTTP (7 个标准端点)</span><br><span class="line">yue-server (C++ / CUDA, :18087)      ← 推理引擎：音频合成、分轨、MIDI 转录、乐谱生成</span><br></pre></td></tr></table></figure>
+
+<p><code>music-server</code> 与 <code>yue-server</code> 之间通过纯 HTTP 协议（<code>/health</code>、<code>/props</code>、<code>/synth</code>、<code>/job</code>、<code>/transcribe</code>、<code>/evict</code>、<code>/logs</code>）通信，且源码中预留了 <code>YUE_ENGINE_BASE_URL</code> 环境变量。这一干净的进程边界是实现「后端与引擎整体上云」的技术基础。</p>
+<h3 id="1-3-云端化技术选型与改造路线"><a href="#1-3-云端化技术选型与改造路线" class="headerlink" title="1.3 云端化技术选型与改造路线"></a>1.3 云端化技术选型与改造路线</h3><p>直接将原版程序搬入 Linux GPU 容器（如 Cloud Studio）存在三个架构阻塞：</p>
+<ol>
+<li><strong>无桌面壳时无前端页面</strong>：<code>music-server</code> 默认依赖 Tauri 在启动时调用 <code>set_asset_source</code> 注入前端资源；无窗口模式下访问根路径仅返回提示文本，没有 WebUI。</li>
+<li><strong>网络访问开启死锁</strong>：<code>PUT /v1/network</code> 接口默认仅允许 <code>loopback</code> 请求调用，容器环境下无法从外部通过接口开启全网卡监听（<code>0.0.0.0</code>）。</li>
+<li><strong>反向代理与本地硬件假设</strong>：Cloud Studio 网关会重写 <code>Host</code>，触发后端防 DNS Rebinding 校验并返回 <code>403</code>；同时服务端默认读取本机 <code>nvidia-smi</code> 显存数据来限制音轨数并守护本地引擎进程。</li>
+</ol>
+<p>为避免引入额外的 Nginx 反向代理和复杂请求头配置，确立了<strong>同源托管 + 渐进式改造</strong>路线：</p>
+<ul>
+<li><strong>P0（后端直出 WebUI）</strong>：让 <code>music-server</code> 直接从磁盘目录托管前端构建产物，实现页面与 API 同源（天然规避 CORS），并补齐无头环境启动变量。</li>
+<li><strong>P1（配置可视化）</strong>：将环境变量暴露为 WebUI 设置面板项，支持远程引擎地址配置与连通性探测。</li>
+<li><strong>P2（推理链路解耦）</strong>：在远端引擎模式下屏蔽本地显卡显存推断与本地引擎守护拉起逻辑。</li>
+</ul>
+<hr>
+<h2 id="二、核心模块开发与代码实现"><a href="#二、核心模块开发与代码实现" class="headerlink" title="二、核心模块开发与代码实现"></a>二、核心模块开发与代码实现</h2><h3 id="2-1-简体中文本地化与构建环境打通"><a href="#2-1-简体中文本地化与构建环境打通" class="headerlink" title="2.1 简体中文本地化与构建环境打通"></a>2.1 简体中文本地化与构建环境打通</h3><p>排查源码发现，上游仓库 <code>app/i18n/zh.ts</code> 已内置完整的 2,592 条简体中文翻译，但 <code>app/context/I18nContext.tsx</code> 的初始化逻辑存在遗漏（仅自动识别 <code>ru</code>，其余非缓存环境一律回退至 <code>en</code>）。</p>
+<ul>
+<li><strong>语言自动识别修复</strong>：修改 <code>app/context/I18nContext.tsx</code>，按系统语言自动匹配 <code>zh / ru / ja / ko</code>，同步更新 <code>&lt;html lang&gt;</code> 属性以修正中文字体与断行规则。</li>
+<li><strong>后端下发文案补译</strong>：新增 <code>app/i18n/modelNotes.ts</code> 映射表，并在 <code>StudioToolsPanel.tsx</code> 与 <code>SetupGate.tsx</code> 中接入，将 Rust 后端随模型列表下发的英文说明（如 <code>HT-Demucs 6 stems</code>）转换为中文；补译 <code>LM Top-K</code>、<code>Flow matching</code>、<code>CFG scale</code> 等 9 项专业参数标签；保留品牌名、量化后缀（如 <code>Q5_K_M</code>）及曲风提示词原文（采用「英文原词 + 中文释义」格式以保障生成质量）。</li>
+<li><strong>原生窗口标题适配</strong>：修改 <code>app/App.tsx</code>、多语言字典及 <code>desktop/src-tauri/capabilities/default.json</code>（新增 <code>core:window:allow-set-title</code> 权限），将窗口标题动态设置为「YuE2 Studio — 本地 AI 歌曲，配可编辑乐谱」。</li>
+<li><strong>构建链配置</strong>：配置国内 crates 镜像源解决依赖拉取超时，通过 VS <code>vcvars64.bat</code> 注入 MSVC 与 CMake 环境解决 <code>libflac-sys</code> 编译依赖，使用 <code>npx tauri build --no-bundle</code> 输出生产环境独立可执行文件。</li>
+</ul>
+<h3 id="2-2-后端内置静态页面托管（P0）"><a href="#2-2-后端内置静态页面托管（P0）" class="headerlink" title="2.2 后端内置静态页面托管（P0）"></a>2.2 后端内置静态页面托管（P0）</h3><p>改造 <code>crates/music-server/src/remote.rs</code> 与 <code>lib.rs</code>，使 <code>music-server</code> 支持脱离 Tauri 独立提供 WebUI：</p>
+<ul>
+<li><strong>双路径前端资产加载</strong>：保留桌面壳内存注入的最高优先级；未注入时，自动回退至磁盘目录读取（由 <code>YUE_FRONTEND_DIST</code> 或设置项指定）。</li>
+<li><strong>精确 SPA 路由回退</strong>：对无扩展名的前端路由（如 <code>/library</code>）回退返回 <code>index.html</code>；对带扩展名但不存在的静态资源（如 <code>/assets/missing.js</code>）严格返回 <code>404</code>，防止浏览器因解析 HTML 报错而掩盖真实资源缺失问题。</li>
+<li><strong>新增环境变量与状态字段</strong>：<ul>
+<li><code>YUE_FRONTEND_DIST</code>：指定前端 <code>dist</code> 目录路径。</li>
+<li><code>YUE_NETWORK_ACCESS=on</code>：启动时直接监听 <code>0.0.0.0:8791</code> 并生成访问密钥，解开无头环境网络配置死锁。</li>
+<li><code>YUE_ALLOWED_ORIGINS</code>：允许反向代理域名白名单，放行经过 Cloud Studio 网关转发的合法请求。</li>
+<li><code>/v1/network</code> 状态接口新增 <code>servesPage</code>、<code>pageSource</code>、<code>pageDir</code>、<code>allowedOrigins</code> 字段。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-3-远端引擎面板与本地硬件推断解耦（P1–P2）"><a href="#2-3-远端引擎面板与本地硬件推断解耦（P1–P2）" class="headerlink" title="2.3 远端引擎面板与本地硬件推断解耦（P1–P2）"></a>2.3 远端引擎面板与本地硬件推断解耦（P1–P2）</h3><ul>
+<li><strong>「在哪里做歌」设置面板</strong>：<ul>
+<li>前端新增 <code>app/services/engineAddress.ts</code> 与 <code>app/components/EngineAddressSetting.tsx</code>，挂载于 <code>设置 → 本地引擎</code> 顶部；多语言文件各新增 13 条文案。</li>
+<li>后端在 <code>lib.rs</code> 中将 <code>EngineClient.base_url</code> 改造为 <code>Arc&lt;Mutex&lt;String&gt;&gt;</code> 支持热切换，新增引擎地址的读取、保存与探测接口，并在 <code>crates/music-server/src/mcp.rs</code> 中同步注册 3 个 MCP 工具及操作日志。</li>
+<li><strong>六态连通性探测</strong>：保存前提供独立探测接口，直接校验目标 <code>/props</code> 是否同时包含 <code>model</code> 与 <code>vae</code> 字段（而非仅依赖 <code>/health</code> 返回 200），区分 <code>engine</code>、<code>other</code>、<code>unreachable</code>、<code>timeout</code>、<code>props</code>、<code>address</code> 六种状态；切向远端时自动停止本机引擎以释放本地显存。</li>
+</ul>
+</li>
+<li><strong>网络设置项可视化</strong>：将 <code>page_dir</code>（保存前强制校验目录内存在 <code>index.html</code>，否则返回 <code>400</code>）与 <code>allowed_origins</code> 纳入 <code>network</code> 配置持久化；保持「环境变量 &gt; 配置文件」优先级，存在环境变量时前端输入框自动置灰锁定。</li>
+<li><strong>远端推理逻辑修正</strong>：<ul>
+<li><code>tracks_for_card</code>：在远端模式下跳过本机 <code>nvidia-smi</code> 显存检测，直接按请求音轨数执行。</li>
+<li>守护进程与重启逻辑：在后台健康检查循环中增加 <code>!elsewhere</code> 守卫条件，防止远端引擎因网络波动超时而误触发本机加载 11 GB 权重。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="三、Cloud-Studio-自动化部署与仓库工程化"><a href="#三、Cloud-Studio-自动化部署与仓库工程化" class="headerlink" title="三、Cloud Studio 自动化部署与仓库工程化"></a>三、Cloud Studio 自动化部署与仓库工程化</h2><h3 id="3-1-自动化脚本体系"><a href="#3-1-自动化脚本体系" class="headerlink" title="3.1 自动化脚本体系"></a>3.1 自动化脚本体系</h3><p>在 <code>scripts/</code> 目录下构建了三套无头部署脚本，实现从源码拉取到 WebUI 启动的全流程自动化：</p>
+<ol>
+<li>**<code>scripts/setup-cloud-studio.sh</code>**：自动安装系统依赖、检查并升级 Rust 工具链、构建前端（<code>app/dist</code>）与 Rust 后端（<code>music-server</code>）、提取推理引擎并生成访问密钥。</li>
+<li>**<code>scripts/run-cloud-backend.sh</code>**：注入 <code>YUE_FRONTEND_DIST</code>、<code>YUE_NETWORK_ACCESS=on</code>、<code>YUE_ALLOWED_ORIGINS</code> 等环境变量，一键拉起后端与引擎，自动拼接并打印 Cloud Studio 公网访问 URL（含 <code>?key=</code> 鉴权参数）。</li>
+<li>**<code>scripts/install-engine.sh</code>**：独立的推理引擎安装脚本，支持断点续传（<code>curl -C -</code>）、<code>dpkg-deb</code> &#x2F; <code>ar+tar</code> 双模式解包、<code>ldd</code> 动态库检查及 <code>--help</code> 启动自检。</li>
+</ol>
+<h3 id="3-2-双仓库工程化拆分"><a href="#3-2-双仓库工程化拆分" class="headerlink" title="3.2 双仓库工程化拆分"></a>3.2 双仓库工程化拆分</h3><ul>
+<li><strong>汉化桌面版仓库</strong>：<a target="_blank" rel="noopener" href="https://github.com/zejiew/CHINESE-YUE2">https://github.com/zejiew/CHINESE-YUE2</a>（提交 <code>bbb96ff</code>，726 个文件 &#x2F; 63.1 MB），剔除示例音频与截图体积，保留完整汉化源码。</li>
+<li><strong>云端部署版仓库</strong>：<a target="_blank" rel="noopener" href="https://github.com/zejiew/YUE2-cloustudio-script">https://github.com/zejiew/YUE2-cloustudio-script</a>（最新提交 <code>e486544</code>，662 个文件 &#x2F; 60.9 MB）。推送前核验全部 15 处 Rust 编译期宏引用路径（<code>include_str!</code> &#x2F; <code>include_dir!</code>）、保留 <code>app/public/editor/dist</code> 与 ffmpeg wasm（30.7 MB），并通过 <code>cargo check -p music-server</code> 验证可独立构建。</li>
+<li><strong>配套技术文档</strong>：编写《汉化说明》（59 行）、《云端后端架构说明》（<code>docs/cloud-backend.md</code>，266 行）、《Cloud Studio 完整部署教程》（<code>docs/cloud-studio-tutorial.md</code>，619 行，含模型实测体积校准与计费优化策略）及《MCP 工具文档》（270 行）。</li>
+</ul>
+<hr>
+<h2 id="四、Linux-容器联调与关键问题排查"><a href="#四、Linux-容器联调与关键问题排查" class="headerlink" title="四、Linux 容器联调与关键问题排查"></a>四、Linux 容器联调与关键问题排查</h2><p>在真实 Cloud Studio（Ubuntu + Tesla T4 16 GB）环境部署过程中，定位并修复了 7 个跨平台与工程化缺陷：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题现象</th>
+<th>根因定位</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>run</code> 脚本报错找不到 <code>music-server</code></td>
+<td>安装脚本正则匹配 <code>_amd64.deb</code>，而 Release 实际文件名为 <code>-amd64.deb</code>（连字符），导致前置步骤静默中断；且默认拉取 <code>latest</code>（上游已升至 v5.0.0）存在协议不兼容风险</td>
+<td>修正匹配规则为 <code>-amd64.deb</code>，将默认下载版本锁定为源码对应的 <code>v4.0.0</code>，补充缺失二进制时的明确排查提示</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Linux 下 <code>cargo build</code> 直接报错退出</td>
+<td>上游 <code>rust-toolchain.toml</code> 硬编码 <code>channel = &quot;stable-x86_64-pc-windows-msvc&quot;</code></td>
+<td>修改为通用 <code>channel = &quot;stable&quot;</code>，由 <code>rustup</code> 自动解析当前宿主平台 triple</td>
+</tr>
+<tr>
+<td>3</td>
+<td>编译依赖 <code>sysinfo@0.40.3</code> 失败</td>
+<td>容器预装 <code>rustc 1.93.0</code> 低于 MSRV <code>1.95</code>，原脚本仅判断 <code>command -v cargo</code> 存在即跳过更新</td>
+<td>引入语义化数字分段版本比较函数，低于 <code>1.95</code> 时自动执行 <code>rustup update stable</code> 并优先挂载 <code>~/.cargo/bin</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>服务正常监听 <code>8791</code> 但无推理引擎</td>
+<td>通过 GitHub Releases API 获取下载链接触发未认证 60 次&#x2F;小时限流，返回空值后脚本未报错退出</td>
+<td>新增 <code>install-engine.sh</code>，绕过 API 直接拼接 <code>v4.0.0</code> Release CDN 直链下载（485.7 MB）并做启动校验</td>
+</tr>
+<tr>
+<td>5</td>
+<td>设置项修改 <code>page_dir</code> 重启后不生效</td>
+<td><code>lib.rs</code> 中 <code>remote::start_ui()</code> 调用顺序排在 <code>remote::start()</code> 之前，读取了未加载配置文件的默认值</td>
+<td>调整初始化顺序，确保 <code>remote::start()</code> 完成配置加载后再执行 <code>start_ui()</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>引擎未安装时 UI 误报端口冲突；设置面板文案与逻辑相反</td>
+<td><code>EngineStarting.tsx</code> 仅凭 <code>engine_bundle_present === false</code> 即判定「端口被另一个副本占用」；面板提示误写环境变量优先于设置项</td>
+<td>修复设置面板提示逻辑（仅在非本机环境变量生效时提示保存覆盖，提交 <code>e486544</code>）；明确 UI 端口冲突判定需结合实际端口探测</td>
+</tr>
+<tr>
+<td>7</td>
+<td>T4 显卡加载 BF16 模型显存余量极紧</td>
+<td>BF16 权重（9.9 GB）在 15.0 GB 可用显存下需 13.2 GB 常驻，仅余 1.8 GB 缓冲且存在 FP16 转换开销，易触发 OOM</td>
+<td>在云端模型配置中改用 <code>Q8_0</code> 量化权重（5.1 GB，常驻约 6.6 GiB），兼顾音质与推理稳定性</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="五、交付清单、能力对照与后续规划"><a href="#五、交付清单、能力对照与后续规划" class="headerlink" title="五、交付清单、能力对照与后续规划"></a>五、交付清单、能力对照与后续规划</h2><h3 id="5-1-交付物与工程指标"><a href="#5-1-交付物与工程指标" class="headerlink" title="5.1 交付物与工程指标"></a>5.1 交付物与工程指标</h3><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>交付物</th>
+<th>关键指标 &#x2F; 说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>桌面端主程序</strong></td>
+<td><code>YuE2-Studio.exe</code></td>
+<td>93.25 MB（含全量汉化 + 云端引擎设置 + 静态服务能力）</td>
+</tr>
+<tr>
+<td><strong>代码仓库</strong></td>
+<td><code>CHINESE-YUE2</code> &#x2F; <code>YUE2-cloustudio-script</code></td>
+<td>完整源码与部署脚本，后端单元测试 <strong>529&#x2F;529</strong> 通过，前端测试 <strong>215&#x2F;215</strong> 通过</td>
+</tr>
+<tr>
+<td><strong>自动化脚本</strong></td>
+<td><code>setup-cloud-studio.sh</code> &#x2F; <code>run-cloud-backend.sh</code> &#x2F; <code>install-engine.sh</code></td>
+<td>覆盖依赖安装、工具链升级、编译、引擎直链下载与一键启动</td>
+</tr>
+<tr>
+<td><strong>技术文档</strong></td>
+<td>4 篇完整 Markdown 文档</td>
+<td>合计 1,214 行，覆盖架构原理、API&#x2F;MCP 规范与 Cloud Studio 实操</td>
+</tr>
+</tbody></table>
+<h3 id="5-2-改造前后能力对照"><a href="#5-2-改造前后能力对照" class="headerlink" title="5.2 改造前后能力对照"></a>5.2 改造前后能力对照</h3><table>
+<thead>
+<tr>
+<th>功能维度</th>
+<th>上游原版（4.0.0）</th>
+<th>改造后版本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>默认语言</strong></td>
+<td>仅识别俄语，中文系统默认英文</td>
+<td>自动识别系统语言，中文环境开箱即简体中文</td>
+</tr>
+<tr>
+<td><strong>WebUI 独立托管</strong></td>
+<td>仅支持 Tauri 桌面壳内存注入</td>
+<td>支持 <code>YUE_FRONTEND_DIST</code> 与设置项指定磁盘目录直出</td>
+</tr>
+<tr>
+<td><strong>无头环境网络访问</strong></td>
+<td>需在 UI 手动开启（容器环境死锁）</td>
+<td>支持 <code>YUE_NETWORK_ACCESS=on</code> 启动即监听 <code>0.0.0.0</code></td>
+</tr>
+<tr>
+<td><strong>反向代理兼容性</strong></td>
+<td>网关改写 <code>Host</code> 后触发 <code>403</code> 拦截</td>
+<td>支持 <code>YUE_ALLOWED_ORIGINS</code> 白名单放行反代流量</td>
+</tr>
+<tr>
+<td><strong>远端引擎配置</strong></td>
+<td>仅支持底层环境变量</td>
+<td>提供图形化「在哪里做歌」设置面板、六态探测接口及 3 个 MCP 工具</td>
+</tr>
+<tr>
+<td><strong>远端模式资源调度</strong></td>
+<td>仍读取本机 <code>nvidia-smi</code> 限制音轨</td>
+<td>自动跳过本地显卡检测，屏蔽本地引擎误拉起逻辑</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-当前状态与后续待办"><a href="#5-3-当前状态与后续待办" class="headerlink" title="5.3 当前状态与后续待办"></a>5.3 当前状态与后续待办</h3><ol>
+<li><strong>Cloud Studio 引擎补装与验证</strong>：在云端工作区同步最新仓库代码（<code>git fetch origin &amp;&amp; git reset --hard origin/main</code>），执行 <code>bash scripts/install-engine.sh</code> 完成 <code>yue-server</code> 提取，重启 <code>music-server</code> 确认日志输出 <code>[..] engine: /workspace/yue2/engine/yue-server</code>，并将模型切换为 <code>Q8_0</code> 完成首曲生成实测。</li>
+<li><strong>仓库与本机环境清理</strong>：在 GitHub 将 <code>YUE2-cloustudio-script</code> 默认分支由临时测试分支 <code>probe-test</code> 切换为 <code>main</code> 并清理旧分支；恢复本机 Git 全局 TLS 证书校验（<code>git config --global http.sslVerify true</code>）。</li>
+<li><strong>技术债迭代</strong>：<ul>
+<li>增强远端 <code>/props</code> 接口，使其主动上报远端 GPU 显存容量与量化能力，实现本机 UI 连接远端引擎时的精准音轨数控制。</li>
+<li>修正 <code>EngineStarting.tsx</code> 中 <code>engine_bundle_present</code> 的启发式报错逻辑，避免引擎未就绪时误报端口占用。</li>
+<li>补充 Tesla T4 真实出歌耗时基准数据至部署教程，并重新打包包含最新文案修复（<code>e486544</code>）的 Windows 可执行文件。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<p>以客户端自带功能开发的WEBUI连接器<br><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1796138953077_ScreenShot_2026-12-01_211029_081.png" alt="ScreenShot_2026-12-01_211029_081"><br>Cloudstudio部署运行输出<br><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1796139026648_ScreenShot_2026-12-01_212305_966.png" alt="ScreenShot_2026-12-01_212305_966"><br>WEBUI<br><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1796139090589_ScreenShot_2026-12-01_221300_300.png" alt="ScreenShot_2026-12-01_221300_300"></p>
+<p>TOKEN解锁后<br><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1796139124728_ScreenShot_2026-12-01_221644_633.png" alt="ScreenShot_2026-12-01_221644_633"></p>
+<p>正常运行完成</p>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1745821252742_12.jpg" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1745821252742_12.jpg" title="头像" alt="头像"></a><div class="post-copyright__author_name">zejiew</div><div class="post-copyright__author_desc">zejiew的记事本</div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/')">基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"><div class="post-reward" onclick="anzhiyu.addRewardMask()"><div class="reward-button button--animated" title="赞赏作者"><i class="anzhiyufont anzhiyu-icon-hand-heart-fill"></i>打赏作者</div><div class="reward-main"><div class="reward-all"><span class="reward-title">感谢你赐予我前进的力量</span><ul class="reward-group"><li class="reward-item"><a href="https://cloudflare-imgbed-dxy.pages.dev/file/1748241038163_微信图片_20250526143017.jpg" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1748241038163_微信图片_20250526143017.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://cloudflare-imgbed-dxy.pages.dev/file/1748241043421_微信图片_20250526143011.jpg" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1748241043421_微信图片_20250526143011.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul><a class="reward-main-btn" href="/about/#about-reward" target="_blank"><div class="reward-text">赞赏者名单</div><div class="reward-dec">因为你们的支持让我意识到写文章的价值🙏</div></a></div></div></div><div id="quit-box" onclick="anzhiyu.removeRewardMask()" style="display: none"></div></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎&amp;url=http://kudryavka.top/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/&amp;pic=https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://kudryavka.top" target="_blank">能美的秘密据点</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/%E4%BA%91%E7%AB%AF%E9%83%A8%E7%BD%B2/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>云端部署<span class="tagsPageCount">5</span></a><a class="post-meta__box__tags" href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>项目开发<span class="tagsPageCount">1</span></a></div></div></div><div class="post_share"><div class="social-share" data-image="https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"/><script src="https://cdn.cbd.int/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer="defer"></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/2026/11/27/%E9%80%82%E7%94%A8%E4%BA%8Eirodori-tts%E7%9A%84%E4%BA%91%E7%AB%AF%E8%AE%AD%E7%BB%83%E4%BF%AE%E6%94%B9%E7%89%88/"><img class="prev-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795774447508_83025327_p0.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">适用于irodori tts的云端训练修改版</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/2026/11/21/VoiceStudio-%E5%AE%9E%E7%8E%B0%E8%BF%87%E7%A8%8B/" title="VoiceStudio-实现过程"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795255197447_奥木然.png" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-21</div><div class="title">VoiceStudio-实现过程</div></div></a></div><div><a href="/2026/11/20/%E5%88%A9%E7%94%A8cloud-studio%E7%AE%97%E5%8A%9B%E9%83%A8%E7%BD%B2%E7%9A%84%E7%94%A8%E4%BA%8Evoicestudio%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86/" title="利用cloud studio算力部署的用于viocestudio后端推理"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795162196628_7.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-20</div><div class="title">利用cloud studio算力部署的用于viocestudio后端推理</div></div></a></div><div><a href="/2026/11/05/%E7%89%A2%E5%91%A8%E7%A7%81%E4%BA%BA%E5%BD%B1%E9%99%A2%E9%A1%B9%E7%9B%AE%E4%B8%8A%E7%BA%BF%E4%BA%86/" title="牢周私人影院项目上线了"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1793828942660_ScreenShot_2026-11-05_054837_514.png" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-05</div><div class="title">牢周私人影院项目上线了</div></div></a></div><div><a href="/2026/11/27/%E9%80%82%E7%94%A8%E4%BA%8Eirodori-tts%E7%9A%84%E4%BA%91%E7%AB%AF%E8%AE%AD%E7%BB%83%E4%BF%AE%E6%94%B9%E7%89%88/" title="适用于irodori tts的云端训练修改版"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795774447508_83025327_p0.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-27</div><div class="title">适用于irodori tts的云端训练修改版</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1745821252742_12.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://cloudflare-imgbed-dxy.pages.dev/file/1745948553807_m09.gif" alt="status"/></div></div><div class="author-info__description">BLOG、分享、日常、记录、技术交流、项目存储、休闲娱乐</div><div class="author-info__bottom-group"><a class="author-info__bottom-group-left" href="/"><h1 class="author-info__name">zejiew</h1><div class="author-info__desc">zejiew的记事本</div></a><div class="card-info-social-icons is-center"><a class="social-icon faa-parent animated-hover" href="https://github.com/zejiew" target="_blank" title="Github"><i class="anzhiyufont anzhiyu-icon-github"></i></a><a class="social-icon faa-parent animated-hover" href="https://space.bilibili.com/4954519" target="_blank" title="BiliBili"><i class="anzhiyufont anzhiyu-icon-bilibili"></i></a></div></div></div></div><div class="card-widget anzhiyu-right-widget" id="card-wechat" onclick="null"><div id="flip-wrapper"><div id="flip-content"><div class="face" style="background: url(https://bu.dusays.com/2023/01/13/63c02edf44033.png) center center / 100% no-repeat"></div><div class="back face" style="background: url(https://cloudflare-imgbed-dxy.pages.dev/file/1745865521232_gzhcode11.png) center center / 100% no-repeat"></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#YuE2-Studio-4-0-0-%E6%B1%89%E5%8C%96%E4%B8%8E-Cloud-Studio-%E4%BA%91%E7%AB%AF%E5%8C%96%E5%BC%80%E5%8F%91%E6%80%BB%E7%BB%93"><span class="toc-number">1.</span> <span class="toc-text">YuE2 Studio 4.0.0 汉化与 Cloud Studio 云端化开发总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF%E4%B8%8E%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-number">1.1.</span> <span class="toc-text">一、项目背景与架构设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E9%A1%B9%E7%9B%AE%E7%9B%AE%E6%A0%87"><span class="toc-number">1.1.1.</span> <span class="toc-text">1.1 项目目标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E6%A0%B8%E5%BF%83%E4%B8%89%E5%B1%82%E6%9E%B6%E6%9E%84"><span class="toc-number">1.1.2.</span> <span class="toc-text">1.2 核心三层架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E4%BA%91%E7%AB%AF%E5%8C%96%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E6%94%B9%E9%80%A0%E8%B7%AF%E7%BA%BF"><span class="toc-number">1.1.3.</span> <span class="toc-text">1.3 云端化技术选型与改造路线</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E6%A8%A1%E5%9D%97%E5%BC%80%E5%8F%91%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="toc-number">1.2.</span> <span class="toc-text">二、核心模块开发与代码实现</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96%E4%B8%8E%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83%E6%89%93%E9%80%9A"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 简体中文本地化与构建环境打通</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E5%90%8E%E7%AB%AF%E5%86%85%E7%BD%AE%E9%9D%99%E6%80%81%E9%A1%B5%E9%9D%A2%E6%89%98%E7%AE%A1%EF%BC%88P0%EF%BC%89"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 后端内置静态页面托管（P0）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E8%BF%9C%E7%AB%AF%E5%BC%95%E6%93%8E%E9%9D%A2%E6%9D%BF%E4%B8%8E%E6%9C%AC%E5%9C%B0%E7%A1%AC%E4%BB%B6%E6%8E%A8%E6%96%AD%E8%A7%A3%E8%80%A6%EF%BC%88P1%E2%80%93P2%EF%BC%89"><span class="toc-number">1.2.3.</span> <span class="toc-text">2.3 远端引擎面板与本地硬件推断解耦（P1–P2）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81Cloud-Studio-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E4%B8%8E%E4%BB%93%E5%BA%93%E5%B7%A5%E7%A8%8B%E5%8C%96"><span class="toc-number">1.3.</span> <span class="toc-text">三、Cloud Studio 自动化部署与仓库工程化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC%E4%BD%93%E7%B3%BB"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 自动化脚本体系</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%8F%8C%E4%BB%93%E5%BA%93%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%8B%86%E5%88%86"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 双仓库工程化拆分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81Linux-%E5%AE%B9%E5%99%A8%E8%81%94%E8%B0%83%E4%B8%8E%E5%85%B3%E9%94%AE%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5"><span class="toc-number">1.4.</span> <span class="toc-text">四、Linux 容器联调与关键问题排查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%BA%A4%E4%BB%98%E6%B8%85%E5%8D%95%E3%80%81%E8%83%BD%E5%8A%9B%E5%AF%B9%E7%85%A7%E4%B8%8E%E5%90%8E%E7%BB%AD%E8%A7%84%E5%88%92"><span class="toc-number">1.5.</span> <span class="toc-text">五、交付清单、能力对照与后续规划</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E4%BA%A4%E4%BB%98%E7%89%A9%E4%B8%8E%E5%B7%A5%E7%A8%8B%E6%8C%87%E6%A0%87"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.1 交付物与工程指标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%94%B9%E9%80%A0%E5%89%8D%E5%90%8E%E8%83%BD%E5%8A%9B%E5%AF%B9%E7%85%A7"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.2 改造前后能力对照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E5%BD%93%E5%89%8D%E7%8A%B6%E6%80%81%E4%B8%8E%E5%90%8E%E7%BB%AD%E5%BE%85%E5%8A%9E"><span class="toc-number">1.5.3.</span> <span class="toc-text">5.3 当前状态与后续待办</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/" title="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1796133624429_Gemini_Generated_Image_3yxe0p3yxe0p3yxe.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎"/></a><div class="content"><a class="title" href="/2026/12/01/%E5%9F%BA%E4%BA%8EVoicestudio%E7%9A%84%E5%90%8E%E7%AB%AF%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E5%BC%80%E5%8F%91%E7%A7%BB%E6%A4%8DYUE2%E7%9A%84%E5%90%8E%E7%AB%AFWEBUI%E5%92%8C%E6%9C%AC%E5%9C%B0%E5%BC%95%E6%93%8E/" title="基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎">基于Voicestudio的后端推理功能开发移植YUE2的后端WEBUI和本地引擎</a><time datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/27/%E9%80%82%E7%94%A8%E4%BA%8Eirodori-tts%E7%9A%84%E4%BA%91%E7%AB%AF%E8%AE%AD%E7%BB%83%E4%BF%AE%E6%94%B9%E7%89%88/" title="适用于irodori tts的云端训练修改版"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795774447508_83025327_p0.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="适用于irodori tts的云端训练修改版"/></a><div class="content"><a class="title" href="/2026/11/27/%E9%80%82%E7%94%A8%E4%BA%8Eirodori-tts%E7%9A%84%E4%BA%91%E7%AB%AF%E8%AE%AD%E7%BB%83%E4%BF%AE%E6%94%B9%E7%89%88/" title="适用于irodori tts的云端训练修改版">适用于irodori tts的云端训练修改版</a><time datetime="2026-11-26T16:00:00.000Z" title="发表于 2026-11-27 00:00:00">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/25/%E4%B8%80%E5%9C%BA%E5%85%B3%E4%BA%8E%E8%93%9D%E5%AE%9D%E7%94%B5%E9%87%8F%E8%AE%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%B8%8E%E9%94%82%E7%94%B5%E8%AE%A1%E9%87%8F%E6%A8%A1%E5%9D%97%E7%9A%84%E5%AF%B9%E6%8A%97%E5%92%8C%E8%A1%A5%E6%95%91/" title="一场关于蓝宝电量计小程序与锂电计量模块的对抗和补救"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795558299379_images.jpeg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="一场关于蓝宝电量计小程序与锂电计量模块的对抗和补救"/></a><div class="content"><a class="title" href="/2026/11/25/%E4%B8%80%E5%9C%BA%E5%85%B3%E4%BA%8E%E8%93%9D%E5%AE%9D%E7%94%B5%E9%87%8F%E8%AE%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%B8%8E%E9%94%82%E7%94%B5%E8%AE%A1%E9%87%8F%E6%A8%A1%E5%9D%97%E7%9A%84%E5%AF%B9%E6%8A%97%E5%92%8C%E8%A1%A5%E6%95%91/" title="一场关于蓝宝电量计小程序与锂电计量模块的对抗和补救">一场关于蓝宝电量计小程序与锂电计量模块的对抗和补救</a><time datetime="2026-11-24T16:00:00.000Z" title="发表于 2026-11-25 00:00:00">2026-11-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/24/GALGAME%E8%87%AA%E5%8A%A8%E5%BD%95%E5%88%B6%E6%8E%A8%E5%89%A7%E6%83%85%E5%8A%A9%E6%89%8B/" title="GALGAME自动录制推剧情助手">GALGAME自动录制推剧情助手</a><time datetime="2026-11-23T16:00:00.000Z" title="发表于 2026-11-24 00:00:00">2026-11-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/21/VoiceStudio-%E5%AE%9E%E7%8E%B0%E8%BF%87%E7%A8%8B/" title="VoiceStudio-实现过程"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1795255197447_奥木然.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VoiceStudio-实现过程"/></a><div class="content"><a class="title" href="/2026/11/21/VoiceStudio-%E5%AE%9E%E7%8E%B0%E8%BF%87%E7%A8%8B/" title="VoiceStudio-实现过程">VoiceStudio-实现过程</a><time datetime="2026-11-20T16:00:00.000Z" title="发表于 2026-11-21 00:00:00">2026-11-21</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div id="workboard"><img class="workSituationImg boardsign" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://twikoo-magic.oss-cn-hangzhou.aliyuncs.com/HONKAI3-Stan/a0a41607578a6286f8d245338addd0d41bbd609b.gif" alt="如果不开心，请小猫蹭蹭你。" title="如果不开心，请小猫蹭蹭你。"/><div id="runtimeTextTip"></div></div><p id="ghbdages"><a class="github-badge" target="_blank" href="https://hexo.io/" style="margin-inline:5px" data-title="博客框架为Hexo_v5.4.0" title="博客框架为Hexo_v5.4.0"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Frame-Hexo.svg" alt="博客框架为Hexo_v5.4.0"/></a><a class="github-badge" target="_blank" href="https://blog.anheyu.com/" style="margin-inline:5px" data-title="本站基于anzhiyu主题修改" title="本站基于anzhiyu主题修改"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.9/img/Theme-AnZhiYu-2E67D3.svg" alt="本站基于anzhiyu主题修改"/></a><a class="github-badge" target="_blank" href="https://github.com/" style="margin-inline:5px" data-title="本站项目由Github托管，部署于cloudflare page，由cloudflare提供CDN加速" title="本站项目由Github托管，部署于cloudflare page，由cloudflare提供CDN加速"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@2.1.5/img/badge/Source-Github.svg" alt="本站项目由Github托管，部署于cloudflare page，由cloudflare提供CDN加速"/></a><a class="github-badge" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" style="margin-inline:5px" data-title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可" title="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@2.2.0/img/badge/Copyright-BY-NC-SA.svg" alt="本站采用知识共享署名-非商业性使用-相同方式共享4.0国际许可协议进行许可"/></a></p></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2023 - 2026 By <a class="footer-bar-link" href="/" title="zejiew" target="_blank">zejiew</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" target="_blank" rel="noopener" href="https://github.com/anzhiyu-c/hexo-theme-anzhiyu" title="主题">主题</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">25</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">15</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">6</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">能美的秘密据点</div><div class="back-menu-list"><a class="back-menu-item" href="https://kudryavka.top" title="能美的秘密据点"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/favicon.ico" alt="能美的秘密据点"/><span class="back-menu-item-text">能美的秘密据点</span></a></div></div><div class="back-menu-list-group"><div class="back-menu-list-title">小工具项目</div><div class="back-menu-list"><a class="back-menu-item" target="_blank" rel="noopener" href="https://tools.kudryavka.top" title="牢周工具箱"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1793830885615_淡紫礼帽下的慵懒少女.png" alt="牢周工具箱"/><span class="back-menu-item-text">牢周工具箱</span></a><a class="back-menu-item" target="_blank" rel="noopener" href="https://movie.kudryavka.top" title="牢周私人影院"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://picture.zejiewdp.kdns.fr/file/1793826582244_31107efa35bac1defadde0a7967978c0.jpg" alt="牢周私人影院"/><span class="back-menu-item-text">牢周私人影院</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 要闻直通</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友情链接</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 休闲娱乐</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/?id=18541680699&amp;server=netease"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/bangumis/"><i class="anzhiyufont anzhiyu-icon-bilibili faa-tada" style="font-size: 0.9em;"></i><span> 追番页</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/air-conditioner/"><i class="anzhiyufont anzhiyu-icon-fan faa-tada" style="font-size: 0.9em;"></i><span> 小空调</span></a></li></ul></div><div class="menus_item"><a class="site-page faa-parent animated-hover" href="/devlog/"><span> 开发日志</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 趣闻闲语</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI%E8%AF%AD%E9%9F%B3/" style="font-size: 0.88rem;">AI语音<sup>3</sup></a><a href="/tags/Cloudflare/" style="font-size: 0.88rem;">Cloudflare<sup>2</sup></a><a href="/tags/Hexo/" style="font-size: 0.88rem;">Hexo<sup>2</sup></a><a href="/tags/Python/" style="font-size: 0.88rem;">Python<sup>3</sup></a><a href="/tags/Windows/" style="font-size: 0.88rem;">Windows<sup>5</sup></a><a href="/tags/%E4%BA%91%E7%AB%AF%E9%83%A8%E7%BD%B2/" style="font-size: 0.88rem;">云端部署<sup>5</sup></a><a href="/tags/%E5%8D%9A%E5%AE%A2%E5%B7%A5%E5%85%B7/" style="font-size: 0.88rem;">博客工具<sup>3</sup></a><a href="/tags/%E5%BC%80%E5%8F%91%E8%AE%B0%E5%BD%95/" style="font-size: 0.88rem;">开发记录<sup>7</sup></a><a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/" style="font-size: 0.88rem;">效率工具<sup>3</sup></a><a href="/tags/%E6%B5%8B%E8%AF%95/" style="font-size: 0.88rem;">测试<sup>3</sup></a><a href="/tags/%E7%A1%AC%E4%BB%B6%E6%8A%98%E8%85%BE/" style="font-size: 0.88rem;">硬件折腾<sup>2</sup></a><a href="/tags/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E5%85%B7/" style="font-size: 0.88rem;">系统工具<sup>4</sup></a><a href="/tags/%E8%B8%A9%E5%9D%91%E4%BF%AE%E5%A4%8D/" style="font-size: 0.88rem;">踩坑修复<sup>5</sup></a><a href="/tags/%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90/" style="font-size: 0.88rem;">软件推荐<sup>7</sup></a><a href="/tags/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/" style="font-size: 0.88rem;">项目开发<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="18541680699" server="netease" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="anzhiyufont anzhiyu-icon-xmark"></i></button></nav><div class="is-center" id="loading-database"><i class="anzhiyufont anzhiyu-icon-spinner anzhiyu-pulse-icon"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div></div></div><div id="search-mask"></div></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://music.163.com/#/playlist?id=18541680699&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><script>var meting_api = "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r";
+</script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("04/03/2023 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `欢迎使用安知鱼!`,
+    `生活明朗, 万物可爱`,
+    `
+        
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+        
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2023 By 安知鱼 V1.6.14",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 zejiew 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><script async="async">(function () {
+  var grt = new Date("04/03/2023 00:00:00"); //设置网站上线时间
+  var now = new Date();
+  var dnum;
+  var hnum;
+  var mnum;
+  var snum;
+  var nowHour;
+
+  // 计算并更新天数、小时数、分钟数和秒数
+  function updateTime() {
+    now = new Date(); // 更新 now 的值
+    nowHour = now.getHours(); // 更新 nowHour 的值
+    var days = (now - grt) / 1000 / 60 / 60 / 24;
+    dnum = Math.floor(days);
+    var hours = (now - grt) / 1000 / 60 / 60 - 24 * dnum;
+    hnum = Math.floor(hours);
+    if (String(hnum).length == 1) {
+      hnum = "0" + hnum;
+    }
+    var minutes = (now - grt) / 1000 / 60 - 24 * 60 * dnum - 60 * hnum;
+    mnum = Math.floor(minutes);
+    if (String(mnum).length == 1) {
+      mnum = "0" + mnum;
+    }
+    var seconds = (now - grt) / 1000 - 24 * 60 * 60 * dnum - 60 * 60 * hnum - 60 * mnum;
+    snum = Math.round(seconds);
+    if (String(snum).length == 1) {
+      snum = "0" + snum;
+    }
+  }
+
+  // 更新网页中显示的网站运行时间
+  function updateHtml() {
+    const footer = document.getElementById("footer");
+    if (!footer) return
+    let currentTimeHtml = "";
+    if (nowHour < 18 && nowHour >= 9) {
+      // 如果是上班时间，默认就是"安知鱼-上班摸鱼中.svg"图片，不需要更改
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    } else {
+      // 如果是下班时间，插入"安知鱼-下班啦.svg"图片
+      let img = document.querySelector("#workboard .workSituationImg");
+      if (img != null) {
+        img.src = "https://twikoo-magic.oss-cn-hangzhou.aliyuncs.com/HONKAI3-Stan/70677f9c51bd601e60881da47d77a4e6189ad895.gif";
+        img.title = "人就该开开心心的玩耍，嘿嘿~";
+        img.alt = "人就该开开心心的玩耍，嘿嘿~";
+      }
+
+      currentTimeHtml = `本站居然运行了 ${dnum} 天<span id='runtime'> ${hnum} 小时 ${mnum} 分 ${snum} 秒 </span><i class='anzhiyufont anzhiyu-icon-heartbeat' style='color:red'></i>`;
+    }
+
+    if (document.getElementById("runtimeTextTip")) {
+      document.getElementById("runtimeTextTip").innerHTML = currentTimeHtml;
+    }
+  }
+
+  setInterval(() => {
+    updateTime();
+    updateHtml();
+  }, 1000);
+})();</script><script src="/js/search/local-search.js"></script><div class="js-pjax"><input type="hidden" name="page-type" id="page-type" value="post"></div><script>var visitorMail = "";
+</script><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script><script charset="UTF-8" src="https://cdn.cbd.int/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
