@@ -4,6 +4,55 @@
 window.meting_api =
   window.meting_api || "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r";
 
+// 图片加载失败自动重试（缓解 Cloudflare 多渠道图床冷回源偶发失败/超时）
+// 第 1 次重试保持原 URL（便于直接命中刚回源完成的边缘缓存），第 2 次附加 _retry 参数绕过临时异常缓存，
+// 全部失败后才回落到 404 占位图。
+window.__anzhiyuImgError = function (img, fallback) {
+  if (!img) return;
+  const curSrc = img.getAttribute("src") || "";
+  if (!curSrc || curSrc.indexOf("data:image/gif") === 0) return;
+
+  const fb = fallback || "/img/404.jpg";
+  if (curSrc === fb || (fb && curSrc.endsWith(fb))) {
+    img.onerror = null;
+    return;
+  }
+
+  const origSrc = img.dataset.origSrc || img.getAttribute("data-lazy-src") || curSrc;
+  if (!origSrc || origSrc.indexOf("data:") === 0) {
+    img.onerror = null;
+    img.src = fb;
+    return;
+  }
+  img.dataset.origSrc = origSrc;
+
+  const retries = parseInt(img.dataset.imgRetry || "0", 10);
+  const maxRetries = /^https?:\/\//i.test(origSrc) ? 2 : 0;
+
+  if (retries < maxRetries) {
+    const nextRetry = retries + 1;
+    img.dataset.imgRetry = String(nextRetry);
+    const delay = nextRetry === 1 ? 1200 : 3000;
+    setTimeout(function () {
+      if (!img.isConnected) return;
+      // 若期间已经成功加载（例如浏览器自行恢复），不再覆写
+      if (img.complete && img.naturalWidth > 0) return;
+      let retryUrl = origSrc;
+      if (nextRetry >= 2 && !/[?&](token|sign|signature|sig|expires|auth)=/i.test(origSrc)) {
+        retryUrl += (origSrc.indexOf("?") === -1 ? "?" : "&") + "_retry=" + nextRetry;
+      }
+      img.classList.remove("error");
+      img.removeAttribute("src");
+      img.src = retryUrl;
+    }, delay);
+    return;
+  }
+
+  img.onerror = null;
+  img.classList.add("error", "loaded");
+  img.src = fb;
+};
+
 const anzhiyu = {
   debounce: (func, wait = 0, immediate = false) => {
     let timeout;
@@ -126,6 +175,11 @@ const anzhiyu = {
 
   initJustifiedGallery: function (selector) {
     const runJustifiedGallery = i => {
+      if (!i) return;
+      if (typeof fjGallery !== "function") {
+        i.style.opacity = "1";
+        return;
+      }
       if (!anzhiyu.isHidden(i)) {
         fjGallery(i, {
           itemSelector: ".fj-gallery-item",
@@ -135,6 +189,12 @@ const anzhiyu = {
             this.$container.style.opacity = "1";
           },
         });
+        // 兜底：若图床慢或部分图片异常导致 onJustify 延迟，避免整块图集长时间保持 opacity: 0
+        setTimeout(() => {
+          if (i.isConnected && getComputedStyle(i).opacity === "0") {
+            i.style.opacity = "1";
+          }
+        }, 2500);
       }
     };
 
@@ -190,7 +250,7 @@ const anzhiyu = {
   loadLightbox: ele => {
     const service = GLOBAL_CONFIG.lightbox;
 
-    if (service === "mediumZoom") {
+    if (service === "mediumZoom" && typeof mediumZoom === "function") {
       const zoom = mediumZoom(ele);
       zoom.on("open", e => {
         const photoBg = document.documentElement.getAttribute("data-theme") === "dark" ? "#121212" : "#fff";
@@ -202,7 +262,7 @@ const anzhiyu = {
 
     if (service === "fancybox") {
       Array.from(ele).forEach(i => {
-        if (i.parentNode.tagName !== "A") {
+        if (i.parentNode && i.parentNode.tagName !== "A") {
           const dataSrc = i.dataset.lazySrc || i.src;
           const dataCaption = i.title || i.alt || "";
           anzhiyu.wrap(i, "a", {
@@ -214,7 +274,7 @@ const anzhiyu = {
         }
       });
 
-      if (!window.fancyboxRun) {
+      if (!window.fancyboxRun && typeof Fancybox !== "undefined") {
         Fancybox.bind("[data-fancybox]", {
           Hash: false,
           Thumbs: {
@@ -593,15 +653,45 @@ const anzhiyu = {
         (t.innerText = anzhiyu.diffDate(datetime, true)), (t.style.display = "inline");
       });
   },
-  // 刷新瀑布流
+  // 刷新瀑布流（等待 waterfall 就绪，并在图片加载完成后补排，避免固定 800ms 竞态导致整页 opacity:0）
   reflashEssayWaterFall: function () {
     const waterfallEl = document.getElementById("waterfall");
-    if (waterfallEl) {
-      setTimeout(function () {
-        waterfall(waterfallEl);
+    if (!waterfallEl) return;
+
+    const layoutAndShow = () => {
+      if (!waterfallEl.isConnected) return;
+      if (typeof waterfall === "function") {
+        try {
+          waterfall(waterfallEl);
+        } catch (err) {
+          console.error("waterfall layout error:", err);
+        }
+      }
+      waterfallEl.classList.add("show");
+    };
+
+    let tries = 0;
+    const waitAndRun = () => {
+      if (!waterfallEl.isConnected) return;
+      if (typeof waterfall === "function") {
+        layoutAndShow();
+        // 图片陆续加载完后补排，避免高度变化造成卡片重叠
+        waterfallEl.querySelectorAll("img").forEach(img => {
+          if (!img.complete) {
+            img.addEventListener("load", () => {
+              if (waterfallEl.isConnected && typeof waterfall === "function") waterfall(waterfallEl);
+            }, { once: true });
+          }
+        });
+      } else if (++tries < 40) {
+        setTimeout(waitAndRun, 100);
+      } else {
+        // 兜底展示，绝不让内容停留在 opacity: 0
         waterfallEl.classList.add("show");
-      }, 800);
-    }
+      }
+    };
+
+    setTimeout(waitAndRun, 100);
   },
   sayhi: function () {
     const $sayhiEl = document.getElementById("author-info__sayhi");
@@ -1167,16 +1257,21 @@ const anzhiyu = {
 
   // 创建二维码
   qrcodeCreate: function () {
-    if (document.getElementById("qrcode")) {
-      document.getElementById("qrcode").innerHTML = "";
-      var qrcode = new QRCode(document.getElementById("qrcode"), {
-        text: window.location.href,
-        width: 250,
-        height: 250,
-        colorDark: "#000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H,
-      });
+    const qrcodeEl = document.getElementById("qrcode");
+    if (qrcodeEl && typeof QRCode === "function") {
+      try {
+        qrcodeEl.innerHTML = "";
+        new QRCode(qrcodeEl, {
+          text: window.location.href,
+          width: 250,
+          height: 250,
+          colorDark: "#000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      } catch (err) {
+        console.error("qrcodeCreate failed:", err);
+      }
     }
   },
 

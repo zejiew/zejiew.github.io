@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const galleryItem = `
         <div class="fj-gallery-item">
           ${address ? `<div class="tag-address">${address}</div>` : ""}
-          <img src="${i.url}" ${alt + title}>
+          <img src="${i.url}" onerror="window.__anzhiyuImgError&&window.__anzhiyuImgError(this,'/img/404.jpg')" ${alt + title}>
         </div>
       `;
         str += galleryItem;
@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!item.classList.contains("lazyload") || arr.length < limit) {
         // 不懒加载
         item.innerHTML = htmlStr(arr);
-        item.nextElementSibling.style.display = "none";
+        item.nextElementSibling && (item.nextElementSibling.style.display = "none");
       } else {
         if (!item.classList.contains("btn_album_detail_lazyload") || item.classList.contains("page_img_lazyload")) {
           // 滚动懒加载
@@ -439,7 +439,7 @@ document.addEventListener("DOMContentLoaded", function () {
               // 如果元素进入视口
               if (entry.isIntersecting) {
                 // 执行clickBtnFn函数
-                setTimeout(clickBtnFn(), 100);
+                setTimeout(clickBtnFn, 100);
               }
             });
           });
@@ -481,8 +481,16 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    getCSS(`${GLOBAL_CONFIG.source.justifiedGallery.css}`);
-    getScript(`${GLOBAL_CONFIG.source.justifiedGallery.js}`).then(addJustifiedGallery);
+    getCSS(`${GLOBAL_CONFIG.source.justifiedGallery.css}`).catch(() => {});
+    getScript(`${GLOBAL_CONFIG.source.justifiedGallery.js}`)
+      .then(addJustifiedGallery)
+      .catch(() => {
+        // 兜底：若 fjGallery 脚本加载失败，至少渲染图片并解除 opacity: 0
+        addJustifiedGallery();
+        ele.forEach(item => {
+          item.style.opacity = "1";
+        });
+      });
   };
 
   /**
@@ -557,16 +565,16 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       // 如果当前页面需要瀑布流，就处理瀑布流
-      if (waterfallDom) {
+      if (waterfallDom && typeof waterfall === "function") {
         const waterfallResult = currentTop % document.documentElement.clientHeight; // 卷去一个视口
         if (!scrollBottomFirstFlag && waterfallResult + 100 >= document.documentElement.clientHeight) {
           console.info(waterfallResult, document.documentElement.clientHeight);
           setTimeout(() => {
-            waterfall("#waterfall");
+            typeof waterfall === "function" && waterfall("#waterfall");
           }, 500);
         } else {
           setTimeout(() => {
-            waterfallDom && waterfall("#waterfall");
+            waterfallDom && typeof waterfall === "function" && waterfall("#waterfall");
           }, 500);
         }
       }
@@ -1113,9 +1121,20 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const lazyloadImg = () => {
+    if (typeof LazyLoad !== "function") {
+      document.querySelectorAll("img[data-lazy-src]").forEach(img => {
+        const realSrc = img.getAttribute("data-lazy-src");
+        if (realSrc) {
+          img.src = realSrc;
+          img.classList.add("loaded");
+        }
+      });
+      return;
+    }
     window.lazyLoadInstance = new LazyLoad({
       elements_selector: "img",
-      threshold: 0,
+      threshold: 400,
+      cancel_on_exit: false,
       data_src: "lazy-src",
     });
   };
@@ -1808,6 +1827,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 200);
   };
 
-  refreshFn();
-  unRefreshFn();
+  try {
+    refreshFn();
+  } catch (err) {
+    console.error("refreshFn error:", err);
+  }
+  try {
+    unRefreshFn();
+  } catch (err) {
+    console.error("unRefreshFn error:", err);
+  }
 });
